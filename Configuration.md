@@ -1,0 +1,53 @@
+# Configuration
+
+jenktui reads two files from `~/.config/jenktui/` (or from `$JENKTUI_CONFIG_DIR`). Both are TOML.
+
+## config.toml
+
+```toml
+jenkins_url = "https://jenkins.example.com"
+parent_job = ""
+username = "me"
+# ca_cert = "/path/to/ca.pem"
+insecure_skip_verify = false
+branch_filter = ["main", "release/*"]
+```
+
+| Key | Required | Meaning |
+|---|---|---|
+| `jenkins_url` | yes | Base URL of Jenkins. Must start with `http://` or `https://`. A trailing slash is removed. |
+| `parent_job` | no | Folder whose jobs make up the Job Catalog, for example `team/app`. Empty means the Jenkins root. Leading and trailing slashes are removed. |
+| `username` | no | Prefills the login screen. |
+| `ca_cert` | no | Path to a PEM file with extra certificate authorities to trust. |
+| `insecure_skip_verify` | no | `true` turns TLS verification off. Default `false`. |
+| `branch_filter` | no | Patterns that limit which branches of Multibranch projects are shown. See [Filtering](Filtering). Empty means all branches. |
+
+The app saves `branch_filter` back to this file when you edit the patterns inside the app, so avoid keeping comments you care about on that line.
+
+**Credentials are never written to any file.** There is no password or token setting.
+
+## collections.toml
+
+The app manages this file. You can edit it by hand while jenktui is not running.
+
+```toml
+[[collection]]
+name = "Release checks"
+jobs = [
+  "team/app/build",
+  "team/app/deploy",
+  "team/lib/feature%2Fpayments",
+]
+```
+
+- `name` is unique, ignoring case.
+- `jobs` is an ordered list of full job paths, from the root of Jenkins and not from `parent_job`.
+- Branch jobs of Multibranch projects keep Jenkins' URL-encoded name, so the branch `feature/payments` is written `feature%2Fpayments`.
+- A job that no longer exists stays in the list and is shown as missing.
+
+## Environment
+
+| Variable | Effect |
+|---|---|
+| `JENKTUI_CONFIG_DIR` | Directory holding both files instead of `~/.config/jenktui`. |
+| `HTTPS_PROXY`, `HTTP_PROXY`, `NO_PROXY` | Honoured when connecting to Jenkins. |
