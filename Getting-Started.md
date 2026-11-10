@@ -2,9 +2,37 @@
 
 ## Install
 
-**Download a release (no Go needed).** Open the [Releases page](https://github.com/dursunkoc/jenktui/releases), download the archive for your system (macOS, Linux or Windows, Intel or ARM), unpack it, and put the `jenktui` file somewhere on your `PATH`. Check it works with `jenktui --version`.
+None of these options need Go, except the last.
 
-**Or install with Go:**
+**Homebrew (macOS and Linux)**
+
+```sh
+brew install dursunkoc/tap/jenktui
+```
+
+Upgrade later with `brew upgrade jenktui`.
+
+**Install script (macOS and Linux)**
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/dursunkoc/jenktui/main/install.sh | sh
+```
+
+The script detects your system, downloads the matching build from the latest release, checks it against the release's checksums, and installs `jenktui` into `/usr/local/bin`. If you cannot write there, it uses `~/.local/bin` and tells you if that folder is not on your `PATH`. To pick the folder or the version, set `INSTALL_DIR` or `JENKTUI_VERSION`:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/dursunkoc/jenktui/main/install.sh | INSTALL_DIR=$HOME/bin JENKTUI_VERSION=0.1.0 sh
+```
+
+You can read the script first at https://github.com/dursunkoc/jenktui/blob/main/install.sh.
+
+**Download by hand (macOS, Linux, Windows)**
+
+Open the [Releases page](https://github.com/dursunkoc/jenktui/releases), download the archive for your system (Intel or ARM), unpack it, and put the `jenktui` file somewhere on your `PATH`. On macOS a file downloaded in a browser is quarantined, so run `xattr -d com.apple.quarantine jenktui` once.
+
+Check any of these with `jenktui --version`.
+
+**With Go**
 
 ```sh
 go install github.com/dursunkoc/jenktui@latest
