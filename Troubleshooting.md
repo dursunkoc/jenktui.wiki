@@ -3,7 +3,7 @@
 ## Login and connection
 
 **`authentication failed (check username and API token)`**
-Jenkins rejected the username or token (HTTP 401). Use your Jenkins user ID and an API token created under your user's **Configure** page, not your password. Create a new token if unsure.
+Jenkins rejected the username or password/token (HTTP 401). Use your Jenkins user ID with either your password or an API token created under your user's **Configure** page. Create a new token if unsure.
 
 **`TLS verification failed`**
 jenktui does not trust Jenkins' certificate. If Jenkins uses an internal certificate authority, set `ca_cert = "/path/to/ca.pem"` in `config.toml`. `insecure_skip_verify = true` also works but removes the protection TLS gives you.

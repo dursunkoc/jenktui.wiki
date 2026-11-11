@@ -1,6 +1,6 @@
 # Keyboard Reference
 
-The footer of every screen shows the keys that work there.
+The footer of every screen shows the main keys that work there. Where it ends in `? all keys`, press `?` to open a panel with every key, grouped; `Esc` or `?` closes it. In a text field `?` is typed as text.
 
 ## Everywhere
 
@@ -17,7 +17,8 @@ The footer of every screen shows the keys that work there.
 | Key | Action |
 |---|---|
 | `/` | Filter by text. `*`, `_` and `\` are special, see [Filtering](Filtering) |
-| `↓` | From the filter box, move into the list |
+| `Enter` / `↓` | From the filter box, move into the list |
+| `Esc` | In the filter box, clear the filter |
 | `↑` on the first row | Back to the filter box |
 | `s` | Cycle the status filter |
 | `Space` | Select or deselect the highlighted job |

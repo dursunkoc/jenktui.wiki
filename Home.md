@@ -9,7 +9,7 @@ go install github.com/dursunkoc/jenktui@latest
 jenktui
 ```
 
-On first run jenktui asks for your Jenkins URL (and an optional parent folder), then asks you to log in with your username and an **API token**. Your credentials are never saved; they stay in memory until you quit.
+On first run jenktui asks for your Jenkins URL (and an optional parent folder), then asks you to log in with your username and a password or an **API token** (a token is recommended). Your credentials are never saved; they stay in memory until you quit.
 
 ## What you can do
 
@@ -28,7 +28,7 @@ On first run jenktui asks for your Jenkins URL (and an optional parent folder), 
 | **Collection** | A list of jobs you chose and named, for example "Release checks". |
 | **Run Monitor** | A live screen showing how the latest build of each job in a Collection is going. |
 | **Multibranch project** | A Jenkins project that has one job for every Git branch. |
-| **API token** | A password-like key you create in Jenkins for tools. jenktui uses it instead of your password. |
+| **API token** | A password-like key you create in Jenkins for tools. Recommended over your password: it can be revoked on its own. |
 
 ## Pages
 

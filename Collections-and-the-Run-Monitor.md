@@ -2,7 +2,9 @@
 
 ## Job Catalog
 
-The **Job Catalog** lists every buildable job under your parent job, with folders expanded, as one flat list with full paths such as `team/app/build`. Each job shows a badge for its last build. Multibranch projects appear as one job per branch.
+The **Job Catalog** lists every buildable job under your parent job, with folders expanded, as one flat list. Names are shown relative to your parent job: with `parent_job = "team"`, `team/app/build` appears as `app/build`, with folders separated by a grey `›` (`app › build`). A job outside the parent keeps its full name. Each job shows a badge for its last build. Multibranch projects appear as one job per branch. Lists have three aligned columns titled **Pipeline**, **Branch** and **Status**; branch names are decoded (`feature/login`, not `feature%2Flogin`). The Run Monitor and trigger screens show a branch as `digital-ui › feature/login`.
+
+When a parent job is set, the Collections screens and the Run Monitor name it in their titles, for example `Collections · team` and `Run Monitor · team · Ops`.
 
 Use it to browse and filter. Collections are where you act on jobs.
 

@@ -4,7 +4,7 @@ jenktui has three filters. They work in the Job Catalog and in the Collection pi
 
 ## Text filter
 
-Press `/` in any list and type. A job matches if the text appears **anywhere in its full path**, ignoring case. `app` finds `team/app/build`.
+Press `/` in any list and type. A job matches if the text appears **anywhere in its full path**, ignoring case, including the parent job's part even though it is not shown. `app` finds `team/app/build`.
 
 These characters have a special meaning:
 

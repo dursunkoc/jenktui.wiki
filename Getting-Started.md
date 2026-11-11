@@ -48,7 +48,7 @@ go build -o jenktui .
 
 ## Create a Jenkins API token
 
-jenktui logs in with your username and an API token, not your password.
+jenktui logs in with your username and either your password or an API token. A token is recommended: it can be revoked on its own and does not expose your password.
 
 1. In Jenkins, open your user menu (top right) and choose **Configure**.
 2. Under **API Token**, choose **Add new Token**, give it a name such as `jenktui`, and generate it.
@@ -60,7 +60,7 @@ Run `jenktui`.
 
 1. **Splash:** an animated logo while jenktui reads its config and checks that Jenkins is reachable. Any key skips the animation but not the check.
 2. **Setup (only if there is no config file):** enter your Jenkins URL, for example `https://jenkins.example.com`, and optionally a parent job, a folder path such as `team/app`. Leave the parent job empty to use the Jenkins root. jenktui writes `~/.config/jenktui/config.toml` for you.
-3. **Login:** enter your username and paste the API token. The token is masked and kept in memory only.
+3. **Login:** enter your username and your password or API token. It is masked and kept in memory only; a note at the bottom of the login screen says so.
 4. **Menu:** choose **Collections** or **Job Catalog**.
 
 You can also write the config file by hand. See [Configuration](Configuration).
