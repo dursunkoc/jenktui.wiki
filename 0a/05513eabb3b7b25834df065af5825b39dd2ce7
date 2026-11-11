@@ -1,0 +1,29 @@
+Collections-and-the-Run-Monitor.md
+  s_a7dde8a5844683::t_39c5f8254b8c7e 5-7
+Filtering.md
+  s_a7dde8a5844683::t_fa43f3c04c7cc5 7
+Getting-Started.md
+  s_a7dde8a5844683::t_ed89d5925324f0 51,63
+Home.md
+  s_a7dde8a5844683::t_14040657ad9da1 12,31
+Keyboard-Reference.md
+  s_a7dde8a5844683::t_7795786cae520e 3,20-21
+Troubleshooting.md
+  s_a7dde8a5844683::t_082eda9e9321dc 6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "0a05513eabb3b7b25834df065af5825b39dd2ce7",
+  "prompts": {},
+  "sessions": {
+    "s_a7dde8a5844683": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "621ff411-7f27-413e-b145-0bacea984770",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "dursunkoc <dursunkoc@gmail.com>"
+    }
+  }
+}
