@@ -26,9 +26,39 @@ curl -fsSL https://raw.githubusercontent.com/dursunkoc/jenktui/main/install.sh |
 
 You can read the script first at https://github.com/dursunkoc/jenktui/blob/main/install.sh.
 
-**Download by hand (macOS, Linux, Windows)**
+**Windows (PowerShell)**
 
-Open the [Releases page](https://github.com/dursunkoc/jenktui/releases), download the archive for your system (Intel or ARM), unpack it, and put the `jenktui` file somewhere on your `PATH`. On macOS a file downloaded in a browser is quarantined, so run `xattr -d com.apple.quarantine jenktui` once.
+Releases include `jenktui_<version>_windows_amd64.zip` and `..._windows_arm64.zip`, each holding `jenktui.exe`. This downloads the build for your processor, checks it against the release checksums, and installs it for your user (no administrator rights needed). Set `$v` to the version on the [Releases page](https://github.com/dursunkoc/jenktui/releases):
+
+```powershell
+$v = "0.1.4"
+$arch = if ($env:PROCESSOR_ARCHITECTURE -eq "ARM64") { "arm64" } else { "amd64" }
+$zip = "jenktui_${v}_windows_$arch.zip"
+$base = "https://github.com/dursunkoc/jenktui/releases/download/v$v"
+Invoke-WebRequest "$base/$zip" -OutFile $zip
+Invoke-WebRequest "$base/checksums.txt" -OutFile checksums.txt
+
+# The two lines below must show the same hash.
+(Get-FileHash $zip -Algorithm SHA256).Hash.ToLower()
+Select-String -Path checksums.txt -Pattern $zip
+
+$dir = "$env:LOCALAPPDATA\Programs\jenktui"
+Expand-Archive $zip -DestinationPath $dir -Force
+[Environment]::SetEnvironmentVariable("Path", [Environment]::GetEnvironmentVariable("Path", "User") + ";$dir", "User")
+```
+
+Open a new terminal (the `PATH` change only applies to new ones) and run `jenktui --version`. To upgrade, repeat with the new version; the zip is unpacked over the old `jenktui.exe`, and `PATH` is already set, so skip the last line (it would add the folder twice).
+
+Notes for Windows:
+
+- Use [Windows Terminal](https://aka.ms/terminal) or another modern terminal; the old `cmd.exe` console window renders the box drawing and colours poorly.
+- The build is not code-signed, so SmartScreen may warn the first time. Choose **More info**, then **Run anyway**, or unblock the file first with `Unblock-File "$dir\jenktui.exe"`.
+- The config lives in `%USERPROFILE%\.config\jenktui\` (`config.toml` and `collections.toml`), or in the folder named by the `JENKTUI_CONFIG_DIR` environment variable. See [Configuration](Configuration).
+- `go install github.com/dursunkoc/jenktui@latest` also works if you have Go.
+
+**Download by hand (macOS, Linux)**
+
+Open the [Releases page](https://github.com/dursunkoc/jenktui/releases), download the archive for your system (Intel or ARM), unpack it, and put the `jenktui` file somewhere on your `PATH` (on Windows, follow the PowerShell steps above). On macOS a file downloaded in a browser is quarantined, so run `xattr -d com.apple.quarantine jenktui` once.
 
 Check any of these with `jenktui --version`.
 
