@@ -71,10 +71,22 @@ The highlighted row is drawn inverted. Selected rows are bold and coloured, and 
 | Key | Action |
 |---|---|
 | `↑` / `↓` | Move between jobs |
-| `Enter` | Show or hide details for the highlighted job |
+| `Enter` | Show or hide details for the highlighted job (in details, `↑` / `↓` move between its stages) |
 | `s` | Show or hide successful jobs |
 | `R` | Refresh everything now |
 | `Esc` | From details, back to the list. From the list, back to the Collection |
 | `q` | Quit |
 
 `s` and `R` are ignored while details are open.
+
+In the details, `l` opens the log of the highlighted stage or step and `L` the whole build's console log:
+
+| Key | Action |
+|---|---|
+| `↑` / `↓` | Scroll one line (scrolling up pauses following) |
+| `PgUp` / `PgDn` | Scroll a page |
+| `g` | Top of the log |
+| `:` | Go to a line number |
+| `/` | Find text (`*` any text, `_` one character); `n` / `N` next and previous match |
+| `G` | Jump to the end and follow new output |
+| `Esc` | Back to the details |
