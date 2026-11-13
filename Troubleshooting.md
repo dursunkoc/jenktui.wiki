@@ -15,7 +15,7 @@ A network failure, or the wrong `jenkins_url`. Check the URL opens in a browser 
 Enlarge the terminal window.
 
 **The config file is rejected on start**
-`jenkins_url` must be a full `http://` or `https://` URL. The error names the file and the problem. You can delete `config.toml` to be asked again.
+`jenkins_url` must be a full `http://` or `https://` URL. `notify` must be `"failures"`, `"all"` or `"off"` (`notify "x" must be ...`), and every `branch_filter` pattern must be valid. The error names the file and the problem. You can delete `config.toml` to be asked again.
 
 ## Triggering
 
@@ -45,7 +45,7 @@ The Branch Filter is on. Press `b` to switch it off, or `B` to see the patterns.
 No branch matches the Branch Filter. It is a reminder that something is hidden.
 
 **A pipeline job shows no stages**
-Stages come from the Pipeline Stage View API. Freestyle jobs, and Jenkins servers without that plugin, show only a status badge.
+Stages come from the Pipeline Stage View API. The list shows them only while a build runs; the details show them for builds that did not succeed (successful builds' stages are not fetched). Freestyle jobs, and Jenkins servers without that plugin, show only a status badge.
 
 **A run says `left queue`**
 The build left the queue and jenktui could not tell which build was yours. Check the job in Jenkins, and press `R` to refresh.
@@ -55,6 +55,33 @@ When opened with `m`, successful jobs are hidden. If every job succeeded, it say
 
 **My Run Monitor was empty after restarting jenktui**
 Monitor state lives only for the session. Open it again with `m` and it reloads each job's latest build.
+
+## Copy and open
+
+**`y` says `sent to terminal clipboard`, but nothing was copied**
+No clipboard tool worked (`pbcopy` on macOS, `wl-copy` or `xclip` on Linux, `clip.exe` on Windows), so jenktui asked the terminal to set the clipboard with an OSC 52 escape sequence. It cannot tell whether the terminal agreed. Over SSH this is the normal route, and it needs a terminal that supports OSC 52 and has it enabled. Some terminals leave it off by default, and some ignore very large payloads without a message, so copying a long line may do nothing.
+
+**Copying inside tmux does nothing**
+jenktui hands the text to tmux, which passes it to the outer terminal according to its `set-clipboard` option. Make sure it is `on` or `external`, not `off` (`set -g set-clipboard on` in `~/.tmux.conf`), and that the outer terminal supports OSC 52.
+
+**`o` says there is no graphical session**
+On Linux, `o` runs `xdg-open` and needs `DISPLAY` or `WAYLAND_DISPLAY`. Over plain SSH there is none. Use `y` to copy the URL and open it on your own machine.
+
+## Notifications
+
+**No desktop notification on Linux**
+jenktui runs `notify-send`, from libnotify (package `libnotify-bin` on Debian and Ubuntu, `libnotify` on Fedora and Arch). Install it, and run jenktui in a session with a notification daemon. The bell still rings without it. Windows gets the bell only.
+
+**No notification at all**
+- Check `notify` in `config.toml`. The default `"failures"` stays quiet for builds that succeed; `"off"` is silent.
+- Notifications fire only while the Run Monitor of that Collection is on screen. Leaving it, or opening the Ctrl+P jump list or a rerun form over it, pauses it, and a build that finishes meanwhile never notifies.
+- A build that was already finished when the monitor loaded does not notify. Only builds seen queued or running do.
+- A terminal may mute the bell. Check its bell setting.
+
+## Colour
+
+**Colours are wrong or unwanted**
+Set `NO_COLOR=1` to turn colour off: `NO_COLOR=1 jenktui`. Status then shows as labels and glyphs only. On a light terminal that jenktui cannot detect, colours may be the dark variants; there is no theme setting.
 
 ## Reporting a problem
 

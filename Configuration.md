@@ -11,6 +11,7 @@ username = "me"
 # ca_cert = "/path/to/ca.pem"
 insecure_skip_verify = false
 branch_filter = ["main", "release/*"]
+notify = "failures"
 ```
 
 | Key | Required | Meaning |
@@ -21,8 +22,11 @@ branch_filter = ["main", "release/*"]
 | `ca_cert` | no | Path to a PEM file with extra certificate authorities to trust. |
 | `insecure_skip_verify` | no | `true` turns TLS verification off. Default `false`. |
 | `branch_filter` | no | Patterns that limit which branches of Multibranch projects are shown. See [Filtering](Filtering). Empty means all branches. |
+| `notify` | no | When the Run Monitor rings the bell and sends a desktop notification for a build that finishes: `"failures"` (failed and unstable builds, the default), `"all"` (every result) or `"off"`. Any other value is rejected on start. See [Notifications](Collections-and-the-Run-Monitor#notifications). |
 
 The app saves `branch_filter` back to this file when you edit the patterns inside the app, so avoid keeping comments you care about on that line.
+
+To get a notification for every result, set `notify = "all"`. To silence the bell and the desktop notification, set `notify = "off"`.
 
 **Credentials are never written to any file.** There is no password or token setting.
 
@@ -51,3 +55,4 @@ jobs = [
 |---|---|
 | `JENKTUI_CONFIG_DIR` | Directory holding both files instead of `~/.config/jenktui`. |
 | `HTTPS_PROXY`, `HTTP_PROXY`, `NO_PROXY` | Honoured when connecting to Jenkins. |
+| `NO_COLOR` | Any non-empty value turns colour off. `CLICOLOR=0` does too, unless `CLICOLOR_FORCE` is set to something other than `0`. Bold and reverse video stay, and status is still shown by labels and glyphs (`FAILED`, `✕`), so nothing depends on colour alone. Output that is not a terminal is always plain. |

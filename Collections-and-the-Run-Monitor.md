@@ -33,6 +33,7 @@ A **Collection** is a named, ordered group of jobs you pick from the catalog.
 | `m` | Open the Run Monitor |
 | `e` | Edit members in the picker |
 | `x` | Remove a missing job |
+| `o` | Open the highlighted job in the browser |
 | `R` | Refresh statuses |
 
 The picker works like the catalog: filter, tick with `Space`, press `Enter` to save. When you edit an existing Collection, its current members are already ticked.
@@ -71,11 +72,64 @@ Passwords are never saved to disk or shown in error messages.
 
 Each Collection has its own **Run Monitor**, opened with `m`. It shows the **latest build of every job** in the Collection, not only the builds you just triggered.
 
+You can also reach it from outside the Collection:
+
+- `jenktui <collection>` opens that Collection's Run Monitor right after you log in, skipping the menu. The name's letter case does not matter, and flags such as `--version` go before it. An unknown name shows the menu with a notice. `Esc` in the monitor goes back to the menu.
+- `Ctrl+P` on any screen after login opens a jump list. `Enter` on a Collection opens its Run Monitor.
+
+### The list
+
 - **Successful jobs are hidden** when you open it, so you see what needs attention: failed, unstable, aborted, running, queued, never built, and missing jobs. Press `s` to show or hide the successful ones. The header says how many are hidden and how many remain.
-- **Pipeline jobs** show their stages as a row, for example `✔ Build → ✔ Test → ⟳ Deploy`, with parallel stages grouped. Other jobs show a status badge only.
-- **Details:** press `Enter` on a job for build details, including stage durations. In the details, move to a stage or step with `↑`/`↓` and press `l` to read its log (a stage shows its steps' output together, a step just its own); `L` shows the whole build's **console log**. The log opens in a modal with line numbers. It follows new output while the build runs; scrolling up pauses following and `G` resumes it. `:` jumps to a line number, and `/` finds text with the same wildcards as the filter (`*` any text, `_` one character, `\*` and `\_` literal, case-insensitive); `n` and `N` go to the next and previous match. `Esc` returns to the details. `Esc` from the details returns to the list.
-- **Refresh:** statuses update automatically, running or queued jobs every 3 seconds and the rest every 30 seconds. Press `R` to refresh everything now. A spinner shows while a refresh runs.
+- **Pipeline jobs** show their stages as a row while they run, for example `✔ Build → ✔ Test → ⟳ Deploy`, with parallel stages grouped. Other jobs show a status badge only. Stages are shown in the details of any build that did not succeed, not for successful ones.
+- **Progress:** a running build shows its elapsed time against Jenkins' estimate, `1m36s / ~4m`, and `4m12s (over)` once it overruns. Without an estimate you see the elapsed time only.
+- **Started ago:** a finished build shows when it started: `just now`, `2m ago`, `3h ago`, `yesterday`, `5d ago`.
+- **History dots:** each row ends with the job's last five results, newest on the right. `●` success, `✕` failure, `◐` unstable, `○` aborted or not built, `◌` running. The glyphs differ, so the dots read without colour.
+- **Next failure:** `f` moves the cursor to the next failed or unstable job.
+- **Refresh:** statuses update automatically, running or queued jobs every 3 seconds and the rest every 30 seconds. Press `R` to refresh everything now. The header shows a spinner for the first load and for `R`, not for the automatic polls.
 - **After a trigger,** the monitor opens with the new builds added. They stay visible while queued or running and drop out of the list if they finish successfully (press `s` to see them).
 - **Leaving** with `Esc` keeps its state for the session, and builds keep running on Jenkins. Reopen it with `m`.
 
 Monitor state is not saved when you quit jenktui.
+
+### Details
+
+Press `Enter` on a job for the build's details. They show:
+
+- why the build started (for example `Started by user alice`, as Jenkins words it) and up to five commits (`a1b2c3d author: message`, then `… and N more commits`);
+- for a finished build with a test report, `3 failed · 812 passed · 4 skipped`;
+- the stages with their durations. On a failed build the marker starts on the first failed stage (its first failed parallel branch, if it has them), on an unstable build on the first unstable one, until you move it.
+
+`↑`/`↓` move between stages and steps. `Esc` returns to the list.
+
+**Test report.** Press `t` to list the failed tests (`class.name`, prefixed with `[cell]` for a matrix build). `Enter` shows the highlighted test's error and stack trace; `Esc` steps back. A build without a report says so.
+
+**Logs.** `l` opens the log of the highlighted stage or step (a stage shows its steps' output together); on a failed build it opens scrolled to the end. `L` opens the whole build's **console log**. The log is a modal with line numbers. It follows new output while the build runs; scrolling up pauses following and `G` resumes it.
+
+- `:` jumps to a line number. `/` finds text with the same wildcards as the filter (`*` any text, `_` one character, `\*` and `\_` literal, case-insensitive) and highlights the matches; `n` and `N` go to the next and previous one.
+- Error lines (`ERROR`, `FAILED`, `FAILURE`, `...Exception`, `Caused by:`, `npm ERR!`, `error:`, `Error:`, `--- FAIL:`) are drawn in the failure colour. `e` and `E` jump to the next and previous one, and the footer shows `error 3/7` (counted over the last 10,000 lines kept in the view).
+- `w` wraps long lines onto further rows. Line numbers stay on the first row.
+- `S` saves the log to `<job>-<n>.log` in the directory you started jenktui in. A whole-build log is fetched again in full, not just the 10,000 lines in the view; a stage or step log saves what is shown. A `/` in the job name becomes `_`, the file is readable by you only, an existing file is never overwritten (a `-1`, `-2` is added), and the footer shows the path.
+- `Esc` returns to the details.
+
+### Abort and rerun
+
+- **Abort.** `X` on a running build, or on a queued item, asks `Abort api/deploy #57?`. `y` stops it (a queued item is cancelled), `n` or `Esc` leaves it. The monitor then refreshes at once. If Jenkins refuses, the monitor says why, for example `not allowed to abort`.
+- **Rerun.** `r` on a running or finished build opens the trigger form with that build's parameters filled in. Password parameters cannot be read back, so you are asked for them again. A parameter the job no longer defines is dropped, and a new one keeps its default. A job without parameters just asks `y` / `n`. Confirming adds the new build to the same monitor; `Esc` returns to it unchanged.
+
+### Open and copy
+
+`o` opens the highlighted build in your browser, or the job if it has no build yet. `y` copies the same URL. In the console log, `o` opens the build and `y` copies the current line (the current match, error or go-to target if there is one). The URL is built from your `jenkins_url`. The result shows briefly in the header, or in the log's footer.
+
+`y` uses the system clipboard tool (`pbcopy`, `wl-copy`, `xclip`, `clip.exe`). If none works it asks the terminal to set the clipboard (OSC 52, or tmux's own buffer inside tmux) and says `sent to terminal clipboard`, because the terminal may still ignore it. See [Troubleshooting](Troubleshooting#copy-and-open).
+
+### Notifications
+
+When a build that the monitor saw queued or running finishes, it rings the terminal bell and sends a desktop notification such as `FAILED api/deploy #57` (`SUCCESS`, `UNSTABLE` or `ABORTED` otherwise). By default only failed and unstable builds notify; the `notify` setting in [Configuration](Configuration) changes that.
+
+- Builds that were already finished when the monitor loaded do not notify, and each build notifies once.
+- Notifications fire only while that monitor is on screen. Leaving it, or covering it with the Ctrl+P jump list or a rerun form, stops its polling. A build that finishes while the monitor is left or covered never notifies. Keep jenktui open on the monitor, for example in a tmux pane or a spare window.
+- macOS uses `osascript`, Linux uses `notify-send`. Windows gets the bell only.
+
+## Overview
+
+**Overview** on the main menu lists every Collection with how many of its jobs failed or are unstable, are running or are queued, plus any `missing` or `unreadable`. It refreshes every 30 seconds and with `R`. `Enter` opens that Collection's Run Monitor, `Esc` goes back.

@@ -16,7 +16,9 @@ On first run jenktui asks for your Jenkins URL (and an optional parent folder), 
 - **Browse** every buildable job under a folder, flattened into one filterable list.
 - **Collect** the jobs you care about into named, ordered Collections.
 - **Trigger** one job or many. For several jobs, parameters they share are entered once.
-- **Watch** a Collection's Run Monitor: the latest build of every job, hiding the successful ones so only what needs attention is left.
+- **Watch** a Collection's Run Monitor: the latest build of every job, hiding the successful ones so only what needs attention is left. See progress, the last five results, causes, commits and failed tests, read logs, and get a notification when a build finishes.
+- **Act** on a build: abort it, rerun it with its parameters, open it in the browser, copy its URL or a log line, save a log to a file.
+- **Jump** anywhere with `Ctrl+P`, or start straight in a Collection with `jenktui <collection>`.
 - **Filter** by text (with wildcards), by build status, and by branch name for Multibranch projects.
 
 ## Words used in this wiki
@@ -44,7 +46,7 @@ On first run jenktui asks for your Jenkins URL (and an optional parent folder), 
 
 ## Scope
 
-Version 1 does not stream console logs, abort or rerun builds, support several Jenkins servers, or store credentials. See the repository's `TODO.md` for the roadmap.
+jenktui does not support several Jenkins servers or store credentials. See the repository's `TODO.md` for the roadmap.
 
 ## Links
 

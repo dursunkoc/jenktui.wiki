@@ -19,12 +19,15 @@ CI (`.github/workflows/ci.yml`) runs the same checks plus `go test -race`.
 |---|---|
 | `main.go` | Wires the screens together. The only place that knows the whole graph. |
 | `internal/config` | `config.toml` and `collections.toml`. No secrets. |
-| `internal/jenkins` | Jenkins JSON API client: login check, job listing, parameters, trigger, queue, build status, pipeline stages. |
+| `internal/jenkins` | Jenkins JSON API client: login check, job listing, parameters, trigger, queue, build status, pipeline stages, logs, stop and cancel, test reports, build history and context (causes, commits). |
 | `internal/jenkins/jenkinstest` | A fake Jenkins used by the tests. |
 | `internal/branchfilter` | Glob matching for Multibranch branch names. |
+| `internal/sysint` | Open a URL, copy to the clipboard, notify and ring the bell, behind injectable runners. |
+| `internal/version` | The version string. |
 | `internal/paramsmerge` | Finds common parameters across jobs and resolves final values. |
 | `internal/ui/core` | The `Screen` interface, router, theme, keymap and loading spinner. |
 | `internal/ui/widgets` | The filterable multi-select list. |
+| `internal/ui/overview`, `palette` | The Overview screen and the Ctrl+P jump list. |
 | `internal/ui/entry`, `catalog`, `collections`, `params`, `trigger`, `monitor` | The screens. |
 
 Built with [Bubble Tea](https://github.com/charmbracelet/bubbletea), [Bubbles](https://github.com/charmbracelet/bubbles) and [Lip Gloss](https://github.com/charmbracelet/lipgloss).
