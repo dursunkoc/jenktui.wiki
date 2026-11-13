@@ -56,6 +56,33 @@ When opened with `m`, successful jobs are hidden. If every job succeeded, it say
 **My Run Monitor was empty after restarting jenktui**
 Monitor state lives only for the session. Open it again with `m` and it reloads each job's latest build.
 
+## Copy and open
+
+**`y` says `sent to terminal clipboard`, but nothing was copied**
+No clipboard tool worked (`pbcopy` on macOS, `wl-copy` or `xclip` on Linux, `clip.exe` on Windows), so jenktui asked the terminal to set the clipboard with an OSC 52 escape sequence. It cannot tell whether the terminal agreed. Over SSH this is the normal route, and it needs a terminal that supports OSC 52 and has it enabled. Some terminals leave it off by default, and some ignore very large payloads without a message, so copying a long line may do nothing.
+
+**Copying inside tmux does nothing**
+jenktui hands the text to tmux, which passes it to the outer terminal according to its `set-clipboard` option. Make sure it is `on` or `external`, not `off` (`set -g set-clipboard on` in `~/.tmux.conf`), and that the outer terminal supports OSC 52.
+
+**`o` says there is no graphical session**
+On Linux, `o` runs `xdg-open` and needs `DISPLAY` or `WAYLAND_DISPLAY`. Over plain SSH there is none. Use `y` to copy the URL and open it on your own machine.
+
+## Notifications
+
+**No desktop notification on Linux**
+jenktui runs `notify-send`, from libnotify (package `libnotify-bin` on Debian and Ubuntu, `libnotify` on Fedora and Arch). Install it, and run jenktui in a session with a notification daemon. The bell still rings without it. Windows gets the bell only.
+
+**No notification at all**
+- Check `notify` in `config.toml`. The default `"failures"` stays quiet for builds that succeed; `"off"` is silent.
+- Notifications fire only while the Run Monitor of that Collection is on screen. Leaving it, or opening the Ctrl+P jump list or a rerun form over it, pauses it.
+- A build that was already finished when the monitor loaded does not notify. Only builds seen queued or running do.
+- A terminal may mute the bell. Check its bell setting.
+
+## Colour
+
+**Colours are wrong or unwanted**
+Set `NO_COLOR=1` to turn colour off: `NO_COLOR=1 jenktui`. Status then shows as labels and glyphs only. On a light terminal that jenktui cannot detect, colours may be the dark variants; there is no theme setting.
+
 ## Reporting a problem
 
 Open an issue at https://github.com/dursunkoc/jenktui/issues with the exact message shown and what you were doing. Do not paste your API token, and remove internal URLs if you need to.

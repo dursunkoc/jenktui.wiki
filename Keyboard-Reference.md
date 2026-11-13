@@ -11,6 +11,32 @@ The footer of every screen shows the main keys that work there. Where it ends in
 | `Esc` | Go back one step |
 | `q` | Quit |
 | `Ctrl+C` | Quit from anywhere |
+| `Ctrl+P` | [Jump](#jump-ctrlp) to a Collection or a job from any screen after login |
+
+## Main menu
+
+`↑` / `↓`, `Enter` to open **Collections**, **Job Catalog** or **Overview**, `q` to quit.
+
+## Overview
+
+| Key | Action |
+|---|---|
+| `↑` / `↓` or `k` / `j` | Pick a Collection |
+| `Enter` | Open its Run Monitor |
+| `R` | Refresh now |
+| `Esc` | Back |
+
+## Jump (Ctrl+P)
+
+`Ctrl+P` opens a list of your Collections (`◆ name`) and the catalog's jobs. The filter box has focus at once, so type to narrow the list.
+
+| Key | Action |
+|---|---|
+| `↑` / `↓` | Move |
+| `Enter` | On a Collection, open its Run Monitor. On a job, open the Job Catalog filtered to it |
+| `Esc` | Clear the filter, then go back |
+
+It does nothing while a screen is waiting for a reply (loading, triggering), and not over the palette itself.
 
 ## Lists (catalog, Collections, picker)
 
@@ -33,6 +59,7 @@ The highlighted row is drawn inverted. Selected rows are bold and coloured, and 
 |---|---|
 | `b` | Branch Filter on or off |
 | `B` | Edit the Branch Filter patterns |
+| `o` | Open the highlighted job in the browser (catalog only) |
 | `r` | Retry, after a failed load (catalog) |
 
 ## Collections list
@@ -54,6 +81,7 @@ The highlighted row is drawn inverted. Selected rows are bold and coloured, and 
 | `m` | Run Monitor |
 | `e` | Edit members |
 | `x` | Remove a missing job |
+| `o` | Open the highlighted job in the browser |
 | `R` | Refresh |
 | `Shift+↑` / `Shift+↓` | Move the highlighted job up or down |
 
@@ -66,27 +94,69 @@ The highlighted row is drawn inverted. Selected rows are bold and coloured, and 
 | `Esc` | Back one step |
 | `y` / `n` | Confirm or cancel at the final summary |
 
+With several jobs, the summary also takes:
+
+| Key | Action |
+|---|---|
+| `↑` / `↓`, `PgUp` / `PgDn` | Pick a job, scroll |
+| `e` | Edit the highlighted job's parameters (`Enter` on the last field applies, `Esc` cancels) |
+| `Enter` | Same as `y` |
+
 ## Run Monitor
 
 | Key | Action |
 |---|---|
 | `↑` / `↓` | Move between jobs |
-| `Enter` | Show or hide details for the highlighted job (in details, `↑` / `↓` move between its stages) |
+| `Enter` | Show or hide details for the highlighted job (in details, `↑` / `↓` move between its stages). On a failed build the marker starts on the first failed stage |
 | `s` | Show or hide successful jobs |
+| `f` | Jump to the next failed or unstable job, wrapping round |
 | `R` | Refresh everything now |
+| `X` | Abort the running build, or cancel the queued one (asks `y` / `n`) |
+| `r` | Rerun the highlighted build with its parameters |
+| `o` | Open the build in the browser (the job, if it has no build yet) |
+| `y` | Copy that URL |
 | `Esc` | From details, back to the list. From the list, back to the Collection |
 | `q` | Quit |
 
-`s` and `R` are ignored while details are open.
+`s`, `f` and `R` are ignored while details are open. `X` and `r` show in the footer only when they apply: `X` on a running build or a queued item, `r` on a running or finished build.
 
-In the details, `l` opens the log of the highlighted stage or step and `L` the whole build's console log:
+In the details of a finished build:
+
+| Key | Action |
+|---|---|
+| `l` | Log of the highlighted stage or step. On a failed build it opens at the end |
+| `L` | Console log of the whole build |
+| `t` | Test report (only when the build has one) |
+| `X` / `r` / `o` / `y` | As in the list |
+
+### Confirm prompt
+
+`y` confirms, `n` or `Esc` cancels.
+
+### Test report
+
+| Key | Action |
+|---|---|
+| `↑` / `↓` | Move between failed tests (in a trace, scroll) |
+| `Enter` | Show the highlighted test's error and stack trace |
+| `Esc` | From a trace, back to the list. From the list, back to the details |
+
+### Console log
 
 | Key | Action |
 |---|---|
 | `↑` / `↓` | Scroll one line (scrolling up pauses following) |
 | `PgUp` / `PgDn` | Scroll a page |
 | `g` | Top of the log |
+| `G` | Jump to the end and follow new output |
 | `:` | Go to a line number |
 | `/` | Find text (`*` any text, `_` one character); `n` / `N` next and previous match |
-| `G` | Jump to the end and follow new output |
+| `e` / `E` | Next and previous error line (the footer shows `error 3/7`) |
+| `w` | Wrap long lines on or off |
+| `S` | Save the log to a file |
+| `y` | Copy the current line |
+| `o` | Open the build in the browser |
 | `Esc` | Back to the details |
+| `q` | Quit |
+
+In the find and go-to boxes every key is typed as text, `?` included. The log has no `?` panel.
