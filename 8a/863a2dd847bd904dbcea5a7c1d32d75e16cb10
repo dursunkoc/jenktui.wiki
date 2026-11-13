@@ -1,0 +1,29 @@
+Collections-and-the-Run-Monitor.md
+  s_1c16aed3d161c7::t_08194b1b49ead0 77,83,100,117,130,135
+Configuration.md
+  s_1c16aed3d161c7::t_967fecd47d1f4e 58
+Development.md
+  s_1c16aed3d161c7::t_f2561af1fba219 22,25-26,30
+Getting-Started.md
+  s_1c16aed3d161c7::t_82a3b94f9a3985 98
+Keyboard-Reference.md
+  s_1c16aed3d161c7::t_97d28cdc5e0c4d 118,123,129-130
+Troubleshooting.md
+  s_1c16aed3d161c7::t_6282fa7403848d 18,48,77
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "8a863a2dd847bd904dbcea5a7c1d32d75e16cb10",
+  "prompts": {},
+  "sessions": {
+    "s_1c16aed3d161c7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f153197b-defc-4c77-bacc-454345ea990d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "dursunkoc <dursunkoc@gmail.com>"
+    }
+  }
+}
