@@ -115,19 +115,19 @@ With several jobs, the summary also takes:
 | `r` | Rerun the highlighted build with its parameters |
 | `o` | Open the build in the browser (the job, if it has no build yet) |
 | `y` | Copy that URL |
-| `Esc` | From details, back to the list. From the list, back to the Collection |
+| `Esc` | From details, back to the list. From the list, back to the previous screen |
 | `q` | Quit |
 
 `s`, `f` and `R` are ignored while details are open. `X` and `r` show in the footer only when they apply: `X` on a running build or a queued item, `r` on a running or finished build.
 
-In the details of a finished build:
+In the details:
 
 | Key | Action |
 |---|---|
 | `l` | Log of the highlighted stage or step. On a failed build it opens at the end |
 | `L` | Console log of the whole build |
-| `t` | Test report (only when the build has one) |
-| `X` / `r` / `o` / `y` | As in the list |
+| `t` | Test report (finished builds; says `no test report for this build` when there is none) |
+| `X` / `r` / `o` / `y` | As in the list. `X` applies to a running or queued build only |
 
 ### Confirm prompt
 

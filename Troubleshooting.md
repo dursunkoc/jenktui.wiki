@@ -15,7 +15,7 @@ A network failure, or the wrong `jenkins_url`. Check the URL opens in a browser 
 Enlarge the terminal window.
 
 **The config file is rejected on start**
-`jenkins_url` must be a full `http://` or `https://` URL. The error names the file and the problem. You can delete `config.toml` to be asked again.
+`jenkins_url` must be a full `http://` or `https://` URL. `notify` must be `"failures"`, `"all"` or `"off"` (`notify "x" must be ...`), and every `branch_filter` pattern must be valid. The error names the file and the problem. You can delete `config.toml` to be asked again.
 
 ## Triggering
 
@@ -45,7 +45,7 @@ The Branch Filter is on. Press `b` to switch it off, or `B` to see the patterns.
 No branch matches the Branch Filter. It is a reminder that something is hidden.
 
 **A pipeline job shows no stages**
-Stages come from the Pipeline Stage View API. Freestyle jobs, and Jenkins servers without that plugin, show only a status badge.
+Stages come from the Pipeline Stage View API. The list shows them only while a build runs; the details show them for builds that did not succeed (successful builds' stages are not fetched). Freestyle jobs, and Jenkins servers without that plugin, show only a status badge.
 
 **A run says `left queue`**
 The build left the queue and jenktui could not tell which build was yours. Check the job in Jenkins, and press `R` to refresh.
@@ -74,7 +74,7 @@ jenktui runs `notify-send`, from libnotify (package `libnotify-bin` on Debian an
 
 **No notification at all**
 - Check `notify` in `config.toml`. The default `"failures"` stays quiet for builds that succeed; `"off"` is silent.
-- Notifications fire only while the Run Monitor of that Collection is on screen. Leaving it, or opening the Ctrl+P jump list or a rerun form over it, pauses it.
+- Notifications fire only while the Run Monitor of that Collection is on screen. Leaving it, or opening the Ctrl+P jump list or a rerun form over it, pauses it, and a build that finishes meanwhile never notifies.
 - A build that was already finished when the monitor loaded does not notify. Only builds seen queued or running do.
 - A terminal may mute the bell. Check its bell setting.
 

@@ -95,7 +95,7 @@ Run `jenktui`.
 
 You can also write the config file by hand. See [Configuration](Configuration).
 
-To skip the menu, name a Collection: `jenktui nightly` logs in and opens that Collection's Run Monitor. Press `Ctrl+P` on any screen after login to jump to a Collection or a job.
+To skip the menu, name a Collection: `jenktui nightly` opens that Collection's Run Monitor right after you log in, skipping the menu. Press `Ctrl+P` on any screen after login to jump to a Collection or a job.
 
 ## Your first Collection
 

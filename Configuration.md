@@ -55,4 +55,4 @@ jobs = [
 |---|---|
 | `JENKTUI_CONFIG_DIR` | Directory holding both files instead of `~/.config/jenktui`. |
 | `HTTPS_PROXY`, `HTTP_PROXY`, `NO_PROXY` | Honoured when connecting to Jenkins. |
-| `NO_COLOR` | Any non-empty value turns colour off. `CLICOLOR=0` does too. Bold and reverse video stay, and status is still shown by labels and glyphs (`FAILED`, `✕`), so nothing depends on colour alone. Output that is not a terminal is always plain. |
+| `NO_COLOR` | Any non-empty value turns colour off. `CLICOLOR=0` does too, unless `CLICOLOR_FORCE` is set to something other than `0`. Bold and reverse video stay, and status is still shown by labels and glyphs (`FAILED`, `✕`), so nothing depends on colour alone. Output that is not a terminal is always plain. |
