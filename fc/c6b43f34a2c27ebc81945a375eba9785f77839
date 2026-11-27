@@ -1,0 +1,23 @@
+Collections-and-the-Run-Monitor.md
+  s_40952eb7451ddc::t_b861a19092245a 67-80
+Configuration.md
+  s_40952eb7451ddc::t_a173c0267b37eb 52-71,76
+Keyboard-Reference.md
+  s_40952eb7451ddc::t_a1c64af49ad62a 100-116
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "fcc6b43f34a2c27ebc81945a375eba9785f77839",
+  "prompts": {},
+  "sessions": {
+    "s_40952eb7451ddc": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3c3f2cbe-464d-4861-8876-f45a8fbddb08",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "dursunkoc <dursunkoc@gmail.com>"
+    }
+  }
+}
