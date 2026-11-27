@@ -10,31 +10,27 @@ Use it to browse and filter. Collections are where you act on jobs.
 
 ## Collections
 
-A **Collection** is a named, ordered group of jobs you pick from the catalog.
+A **Collection** is a named, ordered group of jobs you pick from the catalog. Collections nest like folders, to any depth: a folder holds jobs, sub-folders or both, and a job can be in several folders. The top level holds only folders. A folder's **path** is its names joined with `/` (`backend/develop`); names are unique among siblings (letter case ignored) and cannot contain `/`.
 
-**In the Collections list**
+The Collections screen is one tree. Folders show a `▸` when closed and a `▾` when open, with how many folders and jobs they hold; under an open folder come its sub-folders, then its own jobs with their last status (`MISSING` for a job that is gone from Jenkins). Every folder starts closed, and the screen remembers what you opened until you quit. `Enter` goes into a folder so the screen shows only what it holds, under a breadcrumb title; `Esc` steps back out one level. `/` filters: matching folders and jobs are shown with the folders that lead to them.
 
-| Key | Action |
-|---|---|
-| `Enter` | Open the Collection |
-| `n` | New Collection |
-| `e` | Edit members |
-| `r` | Rename |
-| `d` | Delete (asks to confirm) |
-| `m` | Open its Run Monitor |
+A folder's Run Monitor and Trigger cover its whole subtree (its jobs and those of every folder below it, each once), and `jenktui backend/develop` opens that folder's monitor right after login. Builds you trigger from jobs that no single folder holds together go to a "Selection" monitor.
 
-**In an opened Collection**
-
-| Key | Action |
-|---|---|
-| `Space` | Select a job |
-| `Shift+↑` / `Shift+↓` | Reorder |
-| `t` | Trigger the selected jobs, or the highlighted job if none are selected |
-| `m` | Open the Run Monitor |
-| `e` | Edit members in the picker |
-| `x` | Remove a missing job |
-| `o` | Open the highlighted job in the browser |
-| `R` | Refresh statuses |
+| Key | On a folder | On a job |
+|---|---|---|
+| `←`/`→` (`h`/`l`) | `→` opens it (again: first child), `←` closes it (again: its parent) | `←` goes to its folder |
+| `Enter` | go into it: the screen shows only what is in it (`Esc` steps out) | nothing |
+| `Space` | select every job under it (again clears) | select |
+| `n` / `N` | new empty folder inside it / at the top level | new empty folder in its folder / at the top level |
+| `e` | edit its own jobs in the picker | edit its folder's jobs |
+| `r` | rename | (names come from Jenkins) |
+| `d` | delete with its contents (asks, with counts) | remove from this folder (asks) |
+| `M` / `C` | move the selected jobs, else move this folder / copy the selected jobs | move / copy the selected jobs, else this job |
+| `Shift+↑/↓` | reorder among its sibling folders | reorder among the folder's jobs |
+| `t` | trigger the selected jobs, else its whole subtree | trigger the selected jobs, else this job |
+| `m` | Run Monitor of the folder (whole subtree) | Run Monitor of its folder |
+| `o` | | open in the browser |
+| `/`, `R`, `Esc` | filter, refresh statuses, clear filter then back | |
 
 The picker works like the catalog: filter, tick with `Space`, press `Enter` to save. When you edit an existing Collection, its current members are already ticked.
 

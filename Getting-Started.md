@@ -90,7 +90,7 @@ Run `jenktui`.
 
 1. **Splash:** an animated logo while jenktui reads its config and checks that Jenkins is reachable. Any key skips the animation but not the check.
 2. **Setup (only if there is no config file):** enter your Jenkins URL, for example `https://jenkins.example.com`, and optionally a parent job, a folder path such as `team/app`. Leave the parent job empty to use the Jenkins root. jenktui writes `~/.config/jenktui/config.toml` for you.
-3. **Login:** enter your username and your password or API token. It is masked and kept in memory only; a note at the bottom of the login screen says so.
+3. **Login:** enter your username and your password or API token. It is masked and kept in memory only; a note at the bottom of the login screen says so. Tick **Remember me** (space) to save your username in `config.toml`; the box is then locked, and deleting the `username` line forgets it.
 4. **Menu:** choose **Collections**, **Job Catalog** or **Overview** (one line per Collection with its failed, running and queued counts).
 
 You can also write the config file by hand. See [Configuration](Configuration).
@@ -99,10 +99,10 @@ To skip the menu, name a Collection: `jenktui nightly` opens that Collection's R
 
 ## Your first Collection
 
-1. Choose **Collections**, then press `n` to create one.
-2. Type a name and press `Enter`.
-3. In the picker, press `/` to filter, `↓` to move into the list, and `Space` to tick the jobs you want. Press `Enter` to save.
-4. Open the Collection with `Enter`. Press `t` to trigger the ticked jobs (or the highlighted one) and `m` to open its Run Monitor.
+1. Choose **Collections**, then press `N` to create a folder.
+2. Type a name and press `Enter`. The folder starts empty.
+3. Press `e` to add jobs. In the picker, press `/` to filter, `↓` to move into the list, and `Space` to tick the jobs you want. Press `Enter` to save.
+4. Press `→` to open the folder in place, or `Enter` to go into it (`Esc` steps back out). Press `t` to trigger the ticked jobs (or the highlighted one) and `m` to open its Run Monitor. Press `n` on a folder to add a sub-folder inside it.
 
 More in [Collections and the Run Monitor](Collections-and-the-Run-Monitor).
 

@@ -18,7 +18,7 @@ notify = "failures"
 |---|---|---|
 | `jenkins_url` | yes | Base URL of Jenkins. Must start with `http://` or `https://`. A trailing slash is removed. |
 | `parent_job` | no | Folder whose jobs make up the Job Catalog, for example `team/app`. Empty means the Jenkins root. Leading and trailing slashes are removed. |
-| `username` | no | Prefills the login screen. |
+| `username` | no | Prefills the login screen. Saved by ticking **Remember me** at login; once set, that box is locked, and you delete the line to forget it. |
 | `ca_cert` | no | Path to a PEM file with extra certificate authorities to trust. |
 | `insecure_skip_verify` | no | `true` turns TLS verification off. Default `false`. |
 | `branch_filter` | no | Patterns that limit which branches of Multibranch projects are shown. See [Filtering](Filtering). Empty means all branches. |

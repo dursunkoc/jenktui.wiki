@@ -62,28 +62,23 @@ The highlighted row is drawn inverted. Selected rows are bold and coloured, and 
 | `o` | Open the highlighted job in the browser (catalog only) |
 | `r` | Retry, after a failed load (catalog) |
 
-## Collections list
+## Collections (tree)
 
-| Key | Action |
-|---|---|
-| `Enter` | Open |
-| `n` | New |
-| `e` | Edit members |
-| `r` | Rename |
-| `d` | Delete (confirm with `y`) |
-| `m` | Run Monitor |
-
-## Opened Collection
-
-| Key | Action |
-|---|---|
-| `t` | Trigger the selected jobs, or the highlighted one |
-| `m` | Run Monitor |
-| `e` | Edit members |
-| `x` | Remove a missing job |
-| `o` | Open the highlighted job in the browser |
-| `R` | Refresh |
-| `Shift+↑` / `Shift+↓` | Move the highlighted job up or down |
+| Key | On a folder | On a job |
+|---|---|---|
+| `←`/`→` (`h`/`l`) | `→` opens it (again: first child), `←` closes it (again: its parent) | `←` goes to its folder |
+| `Enter` | go into it: the screen shows only what is in it (`Esc` steps out) | nothing |
+| `Space` | select every job under it (again clears) | select |
+| `n` / `N` | new empty folder inside it / at the top level | new empty folder in its folder / at the top level |
+| `e` | edit its own jobs in the picker | edit its folder's jobs |
+| `r` | rename | (names come from Jenkins) |
+| `d` | delete with its contents (asks, with counts) | remove from this folder (asks) |
+| `M` / `C` | move the selected jobs, else move this folder / copy the selected jobs | move / copy the selected jobs, else this job |
+| `Shift+↑/↓` | reorder among its sibling folders | reorder among the folder's jobs |
+| `t` | trigger the selected jobs, else its whole subtree | trigger the selected jobs, else this job |
+| `m` | Run Monitor of the folder (whole subtree) | Run Monitor of its folder |
+| `o` | | open in the browser |
+| `/`, `R`, `Esc` | filter, refresh statuses, clear filter then back | |
 
 ## Parameter forms
 
