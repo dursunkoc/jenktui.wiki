@@ -97,6 +97,23 @@ With several jobs, the summary also takes:
 | `e` | Edit the highlighted job's parameters (`Enter` on the last field applies, `Esc` cancels) |
 | `Enter` | Same as `y` |
 
+## Trigger
+
+Preset step (shown when a job has saved presets):
+
+| Key | Action |
+|---|---|
+| `↑` / `↓` (`k` / `j`) | Move |
+| `Enter` | Choose the preset, or `No preset` |
+| `d` | Delete the highlighted preset, then `y` or `n` |
+| `Esc` | Back |
+
+Summary (one or several jobs):
+
+| Key | Action |
+|---|---|
+| `s` | Save the values as a preset: type a name, `Enter` saves, `Esc` cancels |
+
 ## Run Monitor
 
 | Key | Action |

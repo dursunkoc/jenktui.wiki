@@ -49,10 +49,30 @@ jobs = [
 - Branch jobs of Multibranch projects keep Jenkins' URL-encoded name, so the branch `feature/payments` is written `feature%2Fpayments`.
 - A job that no longer exists stays in the list and is shown as missing.
 
+## presets.toml
+
+The app manages this file, next to `collections.toml`. You can edit it by hand while jenktui is not running. Passwords are never written to it.
+
+```toml
+[[preset]]
+job = "team/api/deploy"
+name = "staging deploy"
+
+[preset.values]
+ENV = "staging"
+DRY_RUN = "false"
+```
+
+- One `[[preset]]` table per job and name, in the order saved; new ones are added at the end.
+- `job` is the full job path, written as in `collections.toml`. A preset belongs to a job, not to a folder.
+- `name` is compared ignoring letter case. The same name on several jobs is one preset in the trigger's preset step.
+- `values` holds parameter name to value, all as text (`DRY_RUN = "false"`).
+- A missing file means no presets. If the file cannot be parsed, the preset step is skipped, the forms and the summary show `Presets are unavailable: <error>`, and saving is refused so the file is never overwritten.
+
 ## Environment
 
 | Variable | Effect |
 |---|---|
-| `JENKTUI_CONFIG_DIR` | Directory holding both files instead of `~/.config/jenktui`. |
+| `JENKTUI_CONFIG_DIR` | Directory holding the config files instead of `~/.config/jenktui`. |
 | `HTTPS_PROXY`, `HTTP_PROXY`, `NO_PROXY` | Honoured when connecting to Jenkins. |
 | `NO_COLOR` | Any non-empty value turns colour off. `CLICOLOR=0` does too, unless `CLICOLOR_FORCE` is set to something other than `0`. Bold and reverse video stay, and status is still shown by labels and glyphs (`FAILED`, `✕`), so nothing depends on colour alone. Output that is not a terminal is always plain. |

@@ -64,6 +64,20 @@ A job whose parameters cannot be loaded is left out of the trigger, and a banner
 
 Passwords are never saved to disk or shown in error messages.
 
+### Presets
+
+A preset is a named set of parameter values for a job, such as "staging deploy" or "hotfix", so you do not retype them.
+
+- **Choose.** When a job you trigger has presets, a `Preset` step comes before the forms. The first row, `No preset (start from the defaults)`, continues as usual. Choosing a preset opens the summary with its values filled in; check them, press `e` to edit a job, or go back to see the forms holding them. `Esc` on the first form returns to the step.
+- **Several jobs.** One name can cover several jobs. The step shows how many of the jobs have it (`2 of 3 jobs`); a job without it keeps its defaults.
+- **Save.** On the summary press `s`, type a name (up to 40 characters; letter case is ignored) and press `Enter`. The values of every job with parameters are saved under that name, replacing a preset of the same name for those jobs. `Esc` cancels.
+- **Delete.** On the step press `d` on a preset, then `y` to delete it for the jobs shown or `n` to cancel.
+- **Passwords** are never saved. After you apply a preset the summary reminds you to enter them (`e` with several jobs, or go back with `n`/`Esc` with one).
+- **Values that no longer fit.** A parameter the job no longer has is ignored. A choice that is no longer offered keeps the job's default, and the summary says so.
+- **Rerun** from the Run Monitor does not offer presets; it uses the build's own values.
+
+Presets belong to a job, not to a folder, and are stored in [presets.toml](Configuration#presetstoml).
+
 ## Run Monitor
 
 Each Collection has its own **Run Monitor**, opened with `m`. It shows the **latest build of every job** in the Collection, not only the builds you just triggered.
