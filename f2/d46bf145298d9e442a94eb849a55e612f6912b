@@ -1,0 +1,25 @@
+Collections-and-the-Run-Monitor.md
+  s_40952eb7451ddc::t_5df2f35c86b46b 13-33
+Configuration.md
+  s_40952eb7451ddc::t_ea978f9fd2017a 21
+Getting-Started.md
+  s_40952eb7451ddc::t_594137d0739b95 93,102-105
+Keyboard-Reference.md
+  s_40952eb7451ddc::t_b3cdab99734db1 65-81
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "f2d46bf145298d9e442a94eb849a55e612f6912b",
+  "prompts": {},
+  "sessions": {
+    "s_40952eb7451ddc": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3c3f2cbe-464d-4861-8876-f45a8fbddb08",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "dursunkoc <dursunkoc@gmail.com>"
+    }
+  }
+}
