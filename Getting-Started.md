@@ -91,7 +91,7 @@ Run `jenktui`.
 1. **Splash:** an animated logo while jenktui reads its config and checks that Jenkins is reachable. Any key skips the animation but not the check.
 2. **Setup (only if there is no config file):** enter your Jenkins URL, for example `https://jenkins.example.com`, and optionally a parent job, a folder path such as `team/app`. Leave the parent job empty to use the Jenkins root. jenktui writes `~/.config/jenktui/config.toml` for you.
 3. **Login:** enter your username and your password or API token. It is masked and kept in memory only; a note at the bottom of the login screen says so. Tick **Remember me** (space) to save your username in `config.toml`; the box is then locked, and deleting the `username` line forgets it.
-4. **Menu:** choose **Collections**, **Job Catalog** or **Overview** (one line per Collection with its failed, running and queued counts).
+4. **Menu:** choose **Collections**, **Job Catalog**, **Overview** (one line per Collection with its failed, running and queued counts) or **Presets** (your saved sets of parameter values, which you can open, edit and trigger).
 
 You can also write the config file by hand. See [Configuration](Configuration).
 

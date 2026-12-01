@@ -68,15 +68,19 @@ Passwords are never saved to disk or shown in error messages.
 
 A preset is a named set of parameter values for a job, such as "staging deploy" or "hotfix", so you do not retype them.
 
-- **Choose.** When a job you trigger has presets, a `Preset` step comes before the forms. The first row, `No preset (start from the defaults)`, continues as usual. Choosing a preset opens the summary with its values filled in; check them, press `e` to edit a job, or go back to see the forms holding them. `Esc` on the first form returns to the step.
-- **Several jobs.** One name can cover several jobs. The step shows how many of the jobs have it (`2 of 3 jobs`); a job without it keeps its defaults.
-- **Save.** On the summary press `s`, type a name (up to 40 characters; letter case is ignored) and press `Enter`. The values of every job with parameters are saved under that name, replacing a preset of the same name for those jobs. `Esc` cancels.
+- **Choose.** When a job you trigger has presets, a `Preset` step comes before the forms. The rows are numbered: `0` is `No preset (start from the defaults)` and `1`-`9` are the presets by name (later ones have no number). Press a number to choose at once, or move with `↑`/`↓` and press `Enter`. The cursor starts on the preset you used last for these jobs. Choosing a preset opens the summary with its values filled in; check them, press `e` to edit a job, or go back to see the forms holding them. `Esc` on the first form returns to the step.
+- **Preview.** Under the list, the highlighted preset's values are shown, only those that differ from the job's defaults (grouped by job when you trigger several). A password shows as `(asked when triggering)`. `(no longer a parameter)` and `(no longer a choice)` mark values the job no longer accepts, and `(same as defaults)` means the preset changes nothing.
+- **Several jobs.** One name can cover several jobs when you trigger them together. The step shows how many of the jobs have it (`2 of 3 jobs`); a job without it keeps its defaults. A name never groups jobs otherwise: presets with the same name on different jobs are separate.
+- **Save.** On the summary press `s`, type a name (up to 40 characters; letter case is ignored) and press `Enter`. If you applied a preset, its name is already filled in, so updating it is `s`, `Enter`. While the name matches an existing preset the footer says `replaces "<name>" for <job>` (or `for N jobs`). The values of every job with parameters are saved under that name. `Esc` cancels.
+- **Rename.** On the step press `r` on a preset, edit the name and press `Enter`. Only the jobs shown are renamed; a name one of them already uses is refused. Changing only the letter case is allowed.
 - **Delete.** On the step press `d` on a preset, then `y` to delete it for the jobs shown or `n` to cancel.
+- **Jump.** `Ctrl+P` lists every preset as `<job> ▸ <preset>`, after the Collections and before the jobs. Choosing one opens that job's summary with the values filled in; the run goes to the Selection Run Monitor. `Esc` goes back to the form, and again to where you were.
+- **Presets screen.** Menu, `Presets` is a tree like Collections: each preset name is a row (`N jobs`, the same name on several jobs is one row) that opens with `→` onto its jobs. A job row shows the preset's values under the list, the same preview as the step. `t` triggers (summary first): on a job, that job with the preset applied; on a preset, all its jobs together. `e` edits one job's values in its parameter form (`Enter` on the last field saves, `Esc` cancels; passwords are never shown or saved). `r` renames: on a preset for all its jobs, on a job only that job's preset. `d` removes a job from the preset, or deletes the whole preset on a preset row; removing the last job removes the preset. You cannot add a job to a preset. `Space` selects jobs (or a whole preset) for one delete, `/` filters on preset and job name. Jobs that no longer exist are marked `MISSING` and can only be removed.
 - **Passwords** are never saved. After you apply a preset the summary reminds you to enter them (`e` with several jobs, or go back with `n`/`Esc` with one).
 - **Values that no longer fit.** A parameter the job no longer has is ignored. A choice that is no longer offered keeps the job's default, and the summary says so.
 - **Rerun** from the Run Monitor does not offer presets; it uses the build's own values.
 
-Presets belong to a job, not to a folder, and are stored in [presets.toml](Configuration#presetstoml).
+Presets belong to a job, not to a folder, and are stored in [presets.toml](Configuration#presetstoml). Each use is remembered there so the step can start on your last one.
 
 ## Run Monitor
 

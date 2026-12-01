@@ -58,6 +58,8 @@ The app manages this file, next to `collections.toml`. You can edit it by hand w
 job = "team/api/deploy"
 name = "staging deploy"
 
+last_used = "2026-12-01T10:15:00Z"
+
 [preset.values]
 ENV = "staging"
 DRY_RUN = "false"
@@ -65,7 +67,8 @@ DRY_RUN = "false"
 
 - One `[[preset]]` table per job and name, in the order saved; new ones are added at the end.
 - `job` is the full job path, written as in `collections.toml`. A preset belongs to a job, not to a folder.
-- `name` is compared ignoring letter case. The same name on several jobs is one preset in the trigger's preset step.
+- `name` is compared ignoring letter case. The same name on several jobs is applied together only when those jobs are triggered together.
+- `last_used` is optional: the time (UTC) a trigger last started with this preset. The preset step starts on the most recently used one. A missing or unreadable value means never used, so files from earlier versions still load.
 - `values` holds parameter name to value, all as text (`DRY_RUN = "false"`).
 - A missing file means no presets. If the file cannot be parsed, the preset step is skipped, the forms and the summary show `Presets are unavailable: <error>`, and saving is refused so the file is never overwritten.
 

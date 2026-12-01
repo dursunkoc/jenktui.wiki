@@ -15,7 +15,7 @@ The footer of every screen shows the main keys that work there. Where it ends in
 
 ## Main menu
 
-`↑` / `↓`, `Enter` to open **Collections**, **Job Catalog** or **Overview**, `q` to quit.
+`↑` / `↓`, `Enter` to open **Collections**, **Job Catalog**, **Overview** or **Presets**, `q` to quit.
 
 ## Overview
 
@@ -28,12 +28,12 @@ The footer of every screen shows the main keys that work there. Where it ends in
 
 ## Jump (Ctrl+P)
 
-`Ctrl+P` opens a list of your Collections (`◆ name`) and the catalog's jobs. The filter box has focus at once, so type to narrow the list.
+`Ctrl+P` opens a list of your Collections (`◆ name`), your presets (`job ▸ preset`) and the catalog's jobs. The filter box has focus at once, so type to narrow the list.
 
 | Key | Action |
 |---|---|
 | `↑` / `↓` | Move |
-| `Enter` | On a Collection, open its Run Monitor. On a job, open the Job Catalog filtered to it |
+| `Enter` | On a Collection, open its Run Monitor. On a preset (`job ▸ preset`), open that job's Trigger summary with its values. On a job, open the Job Catalog filtered to it |
 | `Esc` | Clear the filter, then go back |
 
 It does nothing while a screen is waiting for a reply (loading, triggering), and not over the palette itself.
@@ -105,6 +105,9 @@ Preset step (shown when a job has saved presets):
 |---|---|
 | `↑` / `↓` (`k` / `j`) | Move |
 | `Enter` | Choose the preset, or `No preset` |
+| `0` | Choose `No preset` |
+| `1` - `9` | Choose the numbered preset at once |
+| `r` | Rename the highlighted preset: edit the name, `Enter` renames, `Esc` cancels |
 | `d` | Delete the highlighted preset, then `y` or `n` |
 | `Esc` | Back |
 
@@ -112,7 +115,25 @@ Summary (one or several jobs):
 
 | Key | Action |
 |---|---|
-| `s` | Save the values as a preset: type a name, `Enter` saves, `Esc` cancels |
+| `s` | Save the values as a preset: type a name (the applied preset's name is filled in), `Enter` saves, `Esc` cancels |
+
+## Presets
+
+Menu, `Presets`: a tree of preset names, each opening onto its jobs.
+
+| Key | Action |
+|---|---|
+| `↑` / `↓` | Pick a row |
+| `→` / `l`, `←` / `h` | Open or close a preset (`←` on a job goes to its preset) |
+| `Enter` | Open or close a preset |
+| `/` | Filter on preset and job name |
+| `t` | Trigger: the job, or all the jobs of the preset, with the preset applied (summary first) |
+| `e` | Edit the job's values in its parameter form (`Enter` on the last field saves, `Esc` cancels) |
+| `r` | Rename: the preset for all its jobs, or on a job row only that job's preset |
+| `d` | Remove the job from the preset, or delete the preset on a preset row, or the selected jobs; then `y` or `n` |
+| `Space` | Select a job, or a whole preset; `c` clears the selection |
+| `Esc` | Clear a filter, then back |
+| `q` | Quit |
 
 ## Run Monitor
 
