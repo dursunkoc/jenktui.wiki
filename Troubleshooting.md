@@ -5,6 +5,21 @@
 **`authentication failed (check username and API token)`**
 Jenkins rejected the username or password/token (HTTP 401). Use your Jenkins user ID with either your password or an API token created under your user's **Configure** page. Create a new token if unsure.
 
+**`token_command ...`**
+The command in `token_command` did not give a usable token; the login screen opens with the reason, and `Enter` on the empty token field runs it again.
+
+| Message | Cause |
+|---|---|
+| `token_command failed: exit status 1` | The command exited with a non-zero status (or did not start; the message says why). Run it in a shell to see its own error. |
+| `token_command timed out after 2m0s` | It ran longer than 2 minutes, for example waiting at a prompt. |
+| `token_command printed nothing` | The output was empty: the secret is missing from the store. |
+| `token_command printed more than one line` | The output had a line break inside it. |
+| `token_command printed too much` | More than 64 KiB. |
+| `token_command output is not plain text; is it UTF-16?` | Windows PowerShell 5.1 can write UTF-16; set the output encoding or use `pwsh`. |
+| `The token from token_command was rejected.` | The command worked but Jenkins answered 401: the saved token is wrong or expired. Save a new one. |
+
+The command's output is never shown or logged, not even in an error.
+
 **`TLS verification failed`**
 jenktui does not trust Jenkins' certificate. If Jenkins uses an internal certificate authority, set `ca_cert = "/path/to/ca.pem"` in `config.toml`. `insecure_skip_verify = true` also works but removes the protection TLS gives you.
 
@@ -15,7 +30,7 @@ A network failure, or the wrong `jenkins_url`. Check the URL opens in a browser 
 Enlarge the terminal window.
 
 **The config file is rejected on start**
-`jenkins_url` must be a full `http://` or `https://` URL. `notify` must be `"failures"`, `"all"` or `"off"` (`notify "x" must be ...`), and every `branch_filter` pattern must be valid. The error names the file and the problem. You can delete `config.toml` to be asked again.
+`jenkins_url` must be a full `http://` or `https://` URL. `notify` must be `"failures"`, `"all"` or `"off"` (`notify "x" must be ...`), every `branch_filter` pattern must be valid, and `token_command` must be a non-blank string or an array of strings. The error names the file and the problem. You can delete `config.toml` to be asked again.
 
 ## Triggering
 

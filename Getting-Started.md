@@ -84,13 +84,84 @@ jenktui logs in with your username and either your password or an API token. A t
 2. Under **API Token**, choose **Add new Token**, give it a name such as `jenktui`, and generate it.
 3. Copy the token. Jenkins shows it only once.
 
+## Log in without typing the token
+
+By default jenktui asks for the token on every start. To skip that, keep the token in a store you already use and tell jenktui how to read it with `token_command` in `config.toml`. jenktui runs the command at start-up, keeps its output in memory only and never writes the token anywhere.
+
+- With `username` and `token_command` both set, the splash says `reading the token...` and logs you in; the login screen does not appear.
+- With only `token_command`, the login screen asks for the username. Leave the token field empty (it says `leave empty to use token_command`) and press `Enter` to run the command. A token you type is used as typed.
+- If the command fails or Jenkins rejects its token, the login screen opens with the reason. Press `Enter` on the empty token field to try again.
+
+The command gets the terminal while it runs, so a tool that asks for a passphrase or an unlock (`op`, `bw`, `pass`, a locked keyring or vault) can prompt you as in a shell. It may run for 2 minutes. Its output must be one line.
+
+### Save the token once
+
+jenktui never writes to any store: save the token once with the store's own tool. Each command below prompts for the token, so it never lands in your shell history. Never put the token on the command line.
+
+**macOS, Keychain** (built in). `-w` last, with no value, makes `security` prompt; add `-U` to replace a saved one:
+
+```sh
+security add-generic-password -s jenkins -a <username> -w
+```
+
+```toml
+token_command = ["security", "find-generic-password", "-s", "jenkins", "-a", "<username>", "-w"]
+```
+
+The first read may show a Keychain dialog; **Always Allow** stops it. Remove the token with `security delete-generic-password -s jenkins -a <username>`.
+
+**Linux desktop, Secret Service** (GNOME Keyring, KWallet). `secret-tool` is in `libsecret-tools` on Debian and Ubuntu, `libsecret` on Fedora and Arch:
+
+```sh
+secret-tool store --label="Jenkins token" service jenkins
+```
+
+```toml
+token_command = ["secret-tool", "lookup", "service", "jenkins"]
+```
+
+Remove it with `secret-tool clear service jenkins`.
+
+**Linux without a desktop** (a server, WSL, a container) has no Secret Service. Use `pass`:
+
+```sh
+pass insert jenkins/token
+```
+
+```toml
+token_command = ["pass", "show", "jenkins/token"]
+```
+
+**Windows, SecretManagement** (Microsoft's PowerShell modules). Windows has no built-in command that prints a saved secret (`cmdkey` saves one but cannot read it back). Once, in PowerShell:
+
+```powershell
+Install-Module Microsoft.PowerShell.SecretManagement, Microsoft.PowerShell.SecretStore -Scope CurrentUser
+Register-SecretVault -Name local -ModuleName Microsoft.PowerShell.SecretStore -DefaultVault
+Set-Secret -Name jenkins
+```
+
+```toml
+token_command = ["pwsh", "-NoProfile", "-Command", "Get-Secret jenkins -AsPlainText"]
+```
+
+Use `powershell` instead of `pwsh` for Windows PowerShell 5.1. The vault asks for its own password while it is locked, and `Get-Secret` prompts for it in the terminal. To drop that password, run `Set-SecretStoreConfiguration -Authentication None`; the vault is then protected only by your Windows account. Remove the token with `Remove-Secret jenkins`.
+
+**Any platform, a password manager.** Save the token with the manager's own tool, then read it back:
+
+| Manager | `token_command` |
+|---|---|
+| 1Password CLI | `["op", "read", "op://Work/Jenkins/token"]` |
+| Bitwarden CLI | `["bw", "get", "password", "jenkins"]` |
+
+There is no `JENKTUI_TOKEN` environment variable, on purpose: a variable leaks into shell history, dotfiles and every child process. If you want one anyway, say so in `token_command`: `"printenv JENKINS_TOKEN"` on macOS and Linux, `["pwsh", "-NoProfile", "-Command", "$env:JENKINS_TOKEN"]` on Windows.
+
 ## First run
 
 Run `jenktui`.
 
 1. **Splash:** an animated logo while jenktui reads its config and checks that Jenkins is reachable. Any key skips the animation but not the check.
 2. **Setup (only if there is no config file):** enter your Jenkins URL, for example `https://jenkins.example.com`, and optionally a parent job, a folder path such as `team/app`. Leave the parent job empty to use the Jenkins root. jenktui writes `~/.config/jenktui/config.toml` for you.
-3. **Login:** enter your username and your password or API token. It is masked and kept in memory only; a note at the bottom of the login screen says so. Tick **Remember me** (space) to save your username in `config.toml`; the box is then locked, and deleting the `username` line forgets it.
+3. **Login:** enter your username and your password or API token. It is masked and kept in memory only; a note at the bottom of the login screen says so. With `token_command` set, the token is read for you (see [above](#log-in-without-typing-the-token)). Tick **Remember me** (space) to save your username in `config.toml`; the box is then locked, and deleting the `username` line forgets it.
 4. **Menu:** choose **Collections**, **Job Catalog**, **Overview** (one line per Collection with its failed, running and queued counts) or **Presets** (your saved sets of parameter values, which you can open, edit and trigger).
 
 You can also write the config file by hand. See [Configuration](Configuration).

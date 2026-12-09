@@ -12,6 +12,8 @@ username = "me"
 insecure_skip_verify = false
 branch_filter = ["main", "release/*"]
 notify = "failures"
+# token_command = ["secret-tool", "lookup", "service", "jenkins"]
+# update_check = false
 ```
 
 | Key | Required | Meaning |
@@ -23,12 +25,14 @@ notify = "failures"
 | `insecure_skip_verify` | no | `true` turns TLS verification off. Default `false`. |
 | `branch_filter` | no | Patterns that limit which branches of Multibranch projects are shown. See [Filtering](Filtering). Empty means all branches. |
 | `notify` | no | When the Run Monitor rings the bell and sends a desktop notification for a build that finishes: `"failures"` (failed and unstable builds, the default), `"all"` (every result) or `"off"`. Any other value is rejected on start. See [Notifications](Collections-and-the-Run-Monitor#notifications). |
+| `token_command` | no | A command that prints your password or API token, so jenktui logs in without asking for it. A string (run through the shell: `/bin/sh -c` on macOS and Linux, `cmd.exe /d /s /c` on Windows) or an array (the program and its arguments, run directly: the portable form). A blank string, an array whose first item is blank, or any other type is rejected on start. See [Log in without typing the token](Getting-Started#log-in-without-typing-the-token). |
+| `update_check` | no | `false` turns off the daily check for a newer jenktui release. Default on: on the first start of each day, a release build asks GitHub for the latest release and, when it is newer, says so on the line above the key bar and shows the upgrade command on the menu. |
 
 The app saves `branch_filter` back to this file when you edit the patterns inside the app, so avoid keeping comments you care about on that line.
 
 To get a notification for every result, set `notify = "all"`. To silence the bell and the desktop notification, set `notify = "off"`.
 
-**Credentials are never written to any file.** There is no password or token setting.
+**Credentials are never written to any file.** There is no password or token setting. `token_command` holds only a command; the token stays in the store it reads from, and jenktui keeps it in memory only.
 
 ## collections.toml
 
