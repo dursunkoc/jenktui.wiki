@@ -173,6 +173,7 @@ In the details:
 | `↑` / `↓` | Move between failed tests (in a trace, scroll) |
 | `Enter` | Show the highlighted test's error and stack trace |
 | `Esc` | From a trace, back to the list. From the list, back to the details |
+| `q` | Quit jenktui, as everywhere |
 
 ### Console log
 
