@@ -42,11 +42,12 @@ On first run jenktui asks for your Jenkins URL (and an optional parent folder), 
 | [Filtering](Filtering) | Text wildcards, status filter, Branch Filter |
 | [Keyboard Reference](Keyboard-Reference) | Every key, by screen |
 | [Troubleshooting](Troubleshooting) | Common errors and what they mean |
+| [Stability](Stability) | What 1.0 promises to keep, and known limitations |
 | [Development](Development) | Architecture, testing, contributing |
 
 ## Scope
 
-jenktui does not support several Jenkins servers or store credentials. See the repository's `TODO.md` for the roadmap.
+jenktui does not support several Jenkins servers or store credentials. See the repository's `TODO.md` for the roadmap, and [Stability](Stability) for what 1.0 promises and its known limitations.
 
 ## Links
 
