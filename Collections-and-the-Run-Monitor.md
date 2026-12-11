@@ -94,7 +94,7 @@ You can also reach it from outside the Collection:
 ### The list
 
 - **Successful jobs are hidden** when you open it, so you see what needs attention: failed, unstable, aborted, running, queued, never built, and missing jobs. Press `s` to show or hide the successful ones. The header says how many are hidden and how many remain.
-- **Pipeline jobs** show their stages as a row while they run, for example `✔ Build → ✔ Test → ⟳ Deploy`, with parallel stages grouped. Other jobs show a status badge only. Stages are shown in the details of any build that did not succeed, not for successful ones.
+- **Pipeline jobs** that are running show a **Stage Graph** (below) under the row of the build the cursor is on. Other running builds show a muted summary in the Note column, `Test · 2 of 5` (the running stage, and the position of the first running top-level stage among all of them). The summary is skipped while a poll error is shown. Other jobs show a status badge only. Stages are shown in the details of any build that did not succeed, not for successful ones.
 - **Columns:** each row is `Status`, `Pipeline`, `Build`, `Duration`, `Age`, `History` and `Note`, under a grey title row, and the columns start at the same place on every row. Build, Duration and Age are right-aligned; a cell with nothing to show (a queued build has no number, a build that never started has no age) stays blank. The note, which can be long, is last. When the terminal is narrow the note is cut with `…` first, then the history dots are hidden, then the pipeline name shrinks.
 - **Progress:** a running build shows its elapsed time against Jenkins' estimate, `1m36s / ~4m`, and `4m12s (over)` once it overruns. Without an estimate you see the elapsed time only.
 - **Started ago:** a finished build shows when it started: `just now`, `2m ago`, `3h ago`, `yesterday`, `5d ago`.
@@ -106,15 +106,44 @@ You can also reach it from outside the Collection:
 
 Monitor state is not saved when you quit jenktui.
 
+### The Stage Graph
+
+A running build's stages are drawn vertically, one node per stage with a line between them, in the style of Blue Ocean:
+
+```
+▸ ● RUNNING  shop/api   #412  1m36s / ~4m
+    ●─ Provision        12s
+    │
+    ◉─ Test             1m02s
+    ├─ ✔ unit           20s
+    ├─ ⟳ integration    42s
+    │  ✔ setup          14s
+    │  ⟳ run            28s
+    └─ ✔ lint           12s
+    │
+    ○─ Deploy
+```
+
+- **Nodes and colours:** `●` finished and successful (green), `◉` running (blue), `○` waiting (grey), `✘` failed (red), `●` unstable (yellow), `⏸` paused for input (yellow, with "waiting for input" beside it), `⊘` aborted or skipped (grey), `?` unknown. The line between two stages takes the colour of the stage above it, so the finished part reads green. Nothing is animated, and without colour (`NO_COLOR`) the shapes alone tell the states apart.
+- **Parallel branches** are listed under their stage, one per line (`├─`, the last `└─`) with a state icon: `✔ ⟳ ○ ✘ ⏸ ⊘ ⚠`. They are never drawn side by side, so the graph fits any terminal. Stages in a row inside one branch (a chain) are listed under the branch, one level deeper.
+- **Many branches:** a parallel stage with more than 6 branches shows every running, failed, unstable and paused branch, and folds the successful ones into one line, `✔ 8 more succeeded`. Aborted and waiting branches stay visible. The details view never folds.
+- **Durations** sit in a right-aligned column: the final time for a finished stage, the elapsed time for a running one, nothing for a waiting one. On a narrow terminal the durations are dropped before any name is cut.
+- **Tall graphs:** if the graph does not fit, the lines between stages are dropped first, then the list scrolls by line, following the first running line. There is no scroll key.
+- **Details** (`Enter`) draws the same graph. `↑`/`↓` move over stages, branches and chain rows (not the connecting lines), `l` opens the log of the highlighted one.
+
+#### Parallel branches need a plugin
+
+Jenkins' own stage data does not say which stages run in parallel. jenktui asks, in order, the **Pipeline Graph View** plugin, then the **Blue Ocean** plugin, and uses the first that answers (it remembers the answer until you quit). With neither plugin installed the stages are a flat list and jenktui never guesses at parallelism. Install Pipeline Graph View on the Jenkins server to get branches.
+
 ### Details
 
 Press `Enter` on a job for the build's details. They show:
 
 - why the build started (for example `Started by user alice`, as Jenkins words it) and up to five commits (`a1b2c3d author: message`, then `… and N more commits`);
 - for a finished build with a test report, `3 failed · 812 passed · 4 skipped`;
-- the stages with their durations. On a failed build the marker starts on the first failed stage (its first failed parallel branch, if it has them), on an unstable build on the first unstable one, until you move it.
+- the stages with their durations, as the Stage Graph. On a failed build the marker starts on the first failed stage (its first failed parallel branch, if it has them), on an unstable build on the first unstable one, until you move it.
 
-`↑`/`↓` move between stages and steps. `Esc` returns to the list.
+`↑`/`↓` move between stages, branches and steps. `Esc` returns to the list.
 
 **Test report.** Press `t` to list the failed tests (`class.name`, prefixed with `[cell]` for a matrix build). `Enter` shows the highlighted test's error and stack trace; `Esc` steps back. A build without a report says so.
 

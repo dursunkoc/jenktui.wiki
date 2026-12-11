@@ -60,7 +60,10 @@ The Branch Filter is on. Press `b` to switch it off, or `B` to see the patterns.
 No branch matches the Branch Filter. It is a reminder that something is hidden.
 
 **A pipeline job shows no stages**
-Stages come from the Pipeline Stage View API. The list shows them only while a build runs; the details show them for builds that did not succeed (successful builds' stages are not fetched). Freestyle jobs, and Jenkins servers without that plugin, show only a status badge.
+Stages come from the Pipeline Graph View or Blue Ocean plugin when one is installed, else from the Pipeline Stage View API. The list shows them only while a build runs; the details show them for builds that did not succeed (successful builds' stages are not fetched). Freestyle jobs, and Jenkins servers without that plugin, show only a status badge.
+
+**I do not see parallel branches**
+Jenkins' own stage data does not mark parallel branches. jenktui reads them from the Pipeline Graph View plugin, or else Blue Ocean. Without either, the stages are a flat list. Install Pipeline Graph View on the server and restart jenktui (it remembers for the session which plugin answered, or that none did). See [the Stage Graph](Collections-and-the-Run-Monitor#the-stage-graph).
 
 **A run says `left queue`**
 The build left the queue and jenktui could not tell which build was yours. Check the job in Jenkins, and press `R` to refresh.
