@@ -12,7 +12,7 @@ Use it to browse and filter. Collections are where you act on jobs.
 
 A **Collection** is a named, ordered group of jobs you pick from the catalog. Collections nest like folders, to any depth: a folder holds jobs, sub-folders or both, and a job can be in several folders. The top level holds only folders. A folder's **path** is its names joined with `/` (`backend/develop`); names are unique among siblings (letter case ignored) and cannot contain `/`.
 
-The Collections screen is one tree. Folders show a `▸` when closed and a `▾` when open, with how many folders and jobs they hold; under an open folder come its sub-folders, then its own jobs with their last status (`MISSING` for a job that is gone from Jenkins). Every folder starts closed, and the screen remembers what you opened until you quit. `Enter` goes into a folder so the screen shows only what it holds, under a breadcrumb title; `Esc` steps back out one level. `/` filters: matching folders and jobs are shown with the folders that lead to them.
+The Collections screen is one tree. Folders show a `▸` when closed and a `▾` when open, with how many folders and jobs they hold; under an open folder come its sub-folders, then its own jobs with their last status (`MISSING` for a job that is gone from Jenkins). The rows are columns under `Name`, `Branch` and `Status` titles that stay put as folders open and close: the folder counts sit in the Branch column, a job's branch there too, and the status badge in the Status column. Every folder starts closed, and the screen remembers what you opened until you quit. `Enter` goes into a folder so the screen shows only what it holds, under a breadcrumb title; `Esc` steps back out one level. `/` filters: matching folders and jobs are shown with the folders that lead to them.
 
 A folder's Run Monitor and Trigger cover its whole subtree (its jobs and those of every folder below it, each once), and `jenktui backend/develop` opens that folder's monitor right after login. Builds you trigger from jobs that no single folder holds together go to a "Selection" monitor.
 
@@ -95,9 +95,10 @@ You can also reach it from outside the Collection:
 
 - **Successful jobs are hidden** when you open it, so you see what needs attention: failed, unstable, aborted, running, queued, never built, and missing jobs. Press `s` to show or hide the successful ones. The header says how many are hidden and how many remain.
 - **Pipeline jobs** show their stages as a row while they run, for example `✔ Build → ✔ Test → ⟳ Deploy`, with parallel stages grouped. Other jobs show a status badge only. Stages are shown in the details of any build that did not succeed, not for successful ones.
+- **Columns:** each row is `Status`, `Pipeline`, `Build`, `Duration`, `Age`, `History` and `Note`, under a grey title row, and the columns start at the same place on every row. Build, Duration and Age are right-aligned; a cell with nothing to show (a queued build has no number, a build that never started has no age) stays blank. The note, which can be long, is last. When the terminal is narrow the note is cut with `…` first, then the history dots are hidden, then the pipeline name shrinks.
 - **Progress:** a running build shows its elapsed time against Jenkins' estimate, `1m36s / ~4m`, and `4m12s (over)` once it overruns. Without an estimate you see the elapsed time only.
 - **Started ago:** a finished build shows when it started: `just now`, `2m ago`, `3h ago`, `yesterday`, `5d ago`.
-- **History dots:** each row ends with the job's last five results, newest on the right. `●` success, `✕` failure, `◐` unstable, `○` aborted or not built, `◌` running. The glyphs differ, so the dots read without colour.
+- **History dots:** the History column shows the job's last five results, newest on the right. `●` success, `✕` failure, `◐` unstable, `○` aborted or not built, `◌` running. The glyphs differ, so the dots read without colour.
 - **Next failure:** `f` moves the cursor to the next failed or unstable job.
 - **Refresh:** statuses update automatically, running or queued jobs every 3 seconds and the rest every 30 seconds. Press `R` to refresh everything now. The header shows a spinner for the first load and for `R`, not for the automatic polls.
 - **After a trigger,** the monitor opens with the new builds added. They stay visible while queued or running and drop out of the list if they finish successfully (press `s` to see them).
@@ -146,4 +147,4 @@ When a build that the monitor saw queued or running finishes, it rings the termi
 
 ## Overview
 
-**Overview** on the main menu lists every Collection with how many of its jobs failed or are unstable, are running or are queued, plus any `missing` or `unreadable`. It refreshes every 30 seconds and with `R`. `Enter` opens that Collection's Run Monitor, `Esc` goes back.
+**Overview** on the main menu lists every Collection with how many of its jobs failed or are unstable, are running or are queued, plus any `missing` or `unreadable`, one aligned column per status (`8 jobs`, `3 failed`, `1 running`). A status that is zero everywhere gets no column, and a zero count is left blank. It refreshes every 30 seconds and with `R`. `Enter` opens that Collection's Run Monitor, `Esc` goes back.
