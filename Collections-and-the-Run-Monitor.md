@@ -125,11 +125,11 @@ An opened build's stages are drawn vertically, one node per stage with a line be
 ```
 
 - **Nodes and colours:** `●` finished and successful (green), `◉` running (blue), `○` waiting (grey), `✘` failed (red), `●` unstable (yellow), `⏸` paused for input (yellow, with "waiting for input" beside it), `⊘` aborted or skipped (grey), `?` unknown. The line between two stages takes the colour of the stage above it, so the finished part reads green. Nothing is animated, and without colour (`NO_COLOR`) the shapes alone tell the states apart.
-- **Parallel branches** are listed under their stage, one per line (`├─`, the last `└─`) with a state icon: `✔ ⟳ ○ ✘ ⏸ ⊘ ⚠`. They are never drawn side by side, so the graph fits any terminal. Stages in a row inside one branch (a chain) are listed under the branch, one level deeper.
+- **Parallel branches** are listed under their stage, one per line (`├─`, the last `└─`) with a state icon: `✔ ⟳ ○ ✘ ⏸ ⊘ ⚠`. They are never drawn side by side, so the graph fits any terminal. Stages in a row inside one branch (a chain) are listed under the branch, one level deeper, and stages nested inside a stage (declarative sequential stages) are listed under it the same way.
 - **Many branches:** a parallel stage with more than 6 branches shows every running, failed, unstable and paused branch, and folds the successful ones into one line, `✔ 8 more succeeded`. Aborted and waiting branches stay visible. The details view never folds.
 - **Durations** sit in a right-aligned column: the final time for a finished stage, the elapsed time for a running one, nothing for a waiting one. On a narrow terminal the durations are dropped before any name is cut.
 - **Tall graphs:** if the graph does not fit, the lines between stages are dropped first, then the list scrolls by line, keeping the row under the cursor in view (and, when it is open, following its first running line). There is no scroll key.
-- **Details** (`Enter`) draws the same graph. `↑`/`↓` move over stages, branches and chain rows (not the connecting lines), `l` opens the log of the highlighted one.
+- **Details** (`Enter`) draws the same graph. `↑`/`↓` move over stages, branches, nested stages and chain rows (not the connecting lines), `l` opens the log of the highlighted one. When the graph does not fit the screen the connecting lines are dropped first (one line per stage), then it scrolls around the marker, with a grey `↑ 3 more` or `↓ 7 more` line at an edge that hides stages.
 
 #### Parallel branches need a plugin
 
