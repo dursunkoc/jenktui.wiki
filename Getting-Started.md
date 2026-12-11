@@ -10,7 +10,7 @@ None of these options need Go, except the last.
 brew install dursunkoc/tap/jenktui
 ```
 
-Upgrade later with `brew upgrade jenktui`.
+Upgrade later with `brew update && brew upgrade jenktui` (Homebrew only refreshes its list of releases about once a day, so `brew upgrade` alone can miss a new release for a while).
 
 **Install script (macOS and Linux)**
 
