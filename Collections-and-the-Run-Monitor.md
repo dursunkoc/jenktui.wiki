@@ -94,7 +94,7 @@ You can also reach it from outside the Collection:
 ### The list
 
 - **Successful jobs are hidden** when you open it, so you see what needs attention: failed, unstable, aborted, running, queued, never built, and missing jobs. Press `s` to show or hide the successful ones. The header says how many are hidden and how many remain.
-- **Pipeline jobs** that are running show a **Stage Graph** (below) under the row of the build the cursor is on. Other running builds show a muted summary in the Note column, `Test · 2 of 5` (the running stage, and the position of the first running top-level stage among all of them). The summary is skipped while a poll error is shown. Other jobs show a status badge only. Stages are shown in the details of any build that did not succeed, not for successful ones.
+- **Pipeline jobs** that are running, and finished builds that did not succeed (failed, unstable, aborted), can show a **Stage Graph** (below) under their row. A `+` in front of the job name marks such a job. Press `→` to open its graph (the marker turns to `-`) and `←` to close it. Every job starts closed, several can be open at once, and a new build of the same job starts closed again. A closed running build shows a muted summary in the Note column, `Test · 2 of 5` (the running stage, and the position of the first running top-level stage among all of them); an open one shows its graph instead. The summary is skipped while a poll error is shown. A failed build's stages are fetched the first time you open it. When a running build finishes successfully its marker and graph go away (successful builds keep no stages); a failed one stays open. Queued builds, successful builds and jobs without stage information have no marker. The `+`/`-` is plain text on purpose: the `▸` at the start of the row is the cursor.
 - **Columns:** each row is `Status`, `Pipeline`, `Build`, `Duration`, `Age`, `History` and `Note`, under a grey title row, and the columns start at the same place on every row. Build, Duration and Age are right-aligned; a cell with nothing to show (a queued build has no number, a build that never started has no age) stays blank. The note, which can be long, is last. When the terminal is narrow the note is cut with `…` first, then the history dots are hidden, then the pipeline name shrinks.
 - **Progress:** a running build shows its elapsed time against Jenkins' estimate, `1m36s / ~4m`, and `4m12s (over)` once it overruns. Without an estimate you see the elapsed time only.
 - **Started ago:** a finished build shows when it started: `just now`, `2m ago`, `3h ago`, `yesterday`, `5d ago`.
@@ -108,7 +108,7 @@ Monitor state is not saved when you quit jenktui.
 
 ### The Stage Graph
 
-A running build's stages are drawn vertically, one node per stage with a line between them, in the style of Blue Ocean:
+An opened build's stages are drawn vertically, one node per stage with a line between them, in the style of Blue Ocean:
 
 ```
 ▸ ● RUNNING  shop/api   #412  1m36s / ~4m
@@ -128,7 +128,7 @@ A running build's stages are drawn vertically, one node per stage with a line be
 - **Parallel branches** are listed under their stage, one per line (`├─`, the last `└─`) with a state icon: `✔ ⟳ ○ ✘ ⏸ ⊘ ⚠`. They are never drawn side by side, so the graph fits any terminal. Stages in a row inside one branch (a chain) are listed under the branch, one level deeper.
 - **Many branches:** a parallel stage with more than 6 branches shows every running, failed, unstable and paused branch, and folds the successful ones into one line, `✔ 8 more succeeded`. Aborted and waiting branches stay visible. The details view never folds.
 - **Durations** sit in a right-aligned column: the final time for a finished stage, the elapsed time for a running one, nothing for a waiting one. On a narrow terminal the durations are dropped before any name is cut.
-- **Tall graphs:** if the graph does not fit, the lines between stages are dropped first, then the list scrolls by line, following the first running line. There is no scroll key.
+- **Tall graphs:** if the graph does not fit, the lines between stages are dropped first, then the list scrolls by line, keeping the row under the cursor in view (and, when it is open, following its first running line). There is no scroll key.
 - **Details** (`Enter`) draws the same graph. `↑`/`↓` move over stages, branches and chain rows (not the connecting lines), `l` opens the log of the highlighted one.
 
 #### Parallel branches need a plugin

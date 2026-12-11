@@ -140,6 +140,7 @@ Menu, `Presets`: a tree of preset names, each opening onto its jobs.
 | Key | Action |
 |---|---|
 | `↑` / `↓` | Move between jobs |
+| `→` / `←` | Open or close the Stage Graph of the highlighted job (a running build, or one that failed, was unstable or aborted; marked `+` / `-` in front of its name) |
 | `Enter` | Show or hide details for the highlighted job (in details, `↑` / `↓` move between its stages). On a failed build the marker starts on the first failed stage |
 | `s` | Show or hide successful jobs |
 | `f` | Jump to the next failed or unstable job, wrapping round |
@@ -151,7 +152,7 @@ Menu, `Presets`: a tree of preset names, each opening onto its jobs.
 | `Esc` | From details, back to the list. From the list, back to the previous screen |
 | `q` | Quit |
 
-`s`, `f` and `R` are ignored while details are open. `X` and `r` show in the footer only when they apply: `X` on a running build or a queued item, `r` on a running or finished build.
+`→`, `←`, `s`, `f` and `R` are ignored while details are open. `X` and `r` show in the footer only when they apply: `X` on a running build or a queued item, `r` on a running or finished build.
 
 In the details:
 
