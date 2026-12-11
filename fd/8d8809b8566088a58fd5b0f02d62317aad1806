@@ -1,0 +1,23 @@
+Home.md
+  s_aff76465bbdc8f::t_f8fd9b433e14c4 45,50
+Stability.md
+  s_aff76465bbdc8f::t_b4ab252405c924 1-26
+_Sidebar.md
+  s_aff76465bbdc8f::t_3a0f26fa29dea4 10
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "fd8d8809b8566088a58fd5b0f02d62317aad1806",
+  "prompts": {},
+  "sessions": {
+    "s_aff76465bbdc8f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "964603c5-aff8-4e3c-8dc3-028ede4d61fc",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "dursunkoc <dursunkoc@gmail.com>"
+    }
+  }
+}
