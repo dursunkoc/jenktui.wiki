@@ -18,16 +18,19 @@ CI (`.github/workflows/ci.yml`) runs the same checks plus `go test -race`.
 | Package | Role |
 |---|---|
 | `main.go` | Wires the screens together. The only place that knows the whole graph. |
-| `internal/config` | `config.toml` and `collections.toml`. No secrets. |
-| `internal/jenkins` | Jenkins JSON API client: login check, job listing, parameters, trigger, queue, build status, pipeline stages, logs, stop and cancel, test reports, build history and context (causes, commits). |
+| `internal/config` | `config.toml`, `collections.toml` and `presets.toml`. No secrets. |
+| `internal/tokencmd` | `token_command`: parsing, running and cleaning the command's output. |
+| `internal/update` | The daily update check. |
+| `internal/jenkins` | Jenkins JSON API client: login check, job listing, parameters, trigger, queue, build status, pipeline stages (the Stage Graph, from Pipeline Graph View or Blue Ocean, else `wfapi`), logs, stop and cancel, test reports, build history and context (causes, commits). |
 | `internal/jenkins/jenkinstest` | A fake Jenkins used by the tests. |
 | `internal/branchfilter` | Glob matching for Multibranch branch names. |
 | `internal/sysint` | Open a URL, copy to the clipboard, notify and ring the bell, behind injectable runners. |
 | `internal/version` | The version string. |
 | `internal/paramsmerge` | Finds common parameters across jobs and resolves final values. |
 | `internal/ui/core` | The `Screen` interface, router, theme, keymap and loading spinner. |
-| `internal/ui/widgets` | The filterable multi-select list. |
-| `internal/ui/overview`, `palette` | The Overview screen and the Ctrl+P jump list. |
+| `internal/ui/widgets` | The filterable multi-select list and `Table`, the shared aligned-column helper. |
+| `internal/presetview` | The preset preview shared by the screens that show one. |
+| `internal/ui/overview`, `palette`, `presets` | The Overview screen, the Ctrl+P jump list and the Presets screen. |
 | `internal/ui/entry`, `catalog`, `collections`, `params`, `trigger`, `monitor` | The screens. |
 
 Built with [Bubble Tea](https://github.com/charmbracelet/bubbletea), [Bubbles](https://github.com/charmbracelet/bubbles) and [Lip Gloss](https://github.com/charmbracelet/lipgloss).
@@ -44,9 +47,9 @@ Built with [Bubble Tea](https://github.com/charmbracelet/bubbletea), [Bubbles](h
 
 - Jenkins protects against cross-site request forgery with a token called a crumb. From version 2.176 the crumb belongs to a web session, so the client keeps the session cookie between asking for the crumb and triggering the build.
 - A queue item answers 404 shortly after its build starts.
-- Pipeline stages come from the `/wfapi` endpoints and are missing for freestyle jobs.
+- Pipeline stages come from the `/wfapi` endpoints and are missing for freestyle jobs. `wfapi` does not mark parallel branches, so the client asks Pipeline Graph View, then Blue Ocean, then `wfapi`.
 - Branch jobs of Multibranch projects have URL-encoded names (`feature%2Fx`).
-- The fake Jenkins ignores the `tree=` query that real Jenkins honours, so check changes to API queries against a real server.
+- The fake Jenkins honours the `tree=` query as real Jenkins does, but still check new queries and endpoints against a real server.
 
 ## More
 
